@@ -1,0 +1,61 @@
+id,title,rating,completionHours,difficulty,genre
+1,Elden Ring,96,60,Hard,RPG
+2,Baldur's Gate 3,96,75,Medium,RPG
+3,Portal 2,95,9,Medium,Puzzle
+4,Red Dead Redemption 2,97,50,Medium,Action
+5,The Elder Scrolls V: Skyrim,94,35,Medium,RPG
+6,Hades,93,22,Hard,Action
+7,Doom Eternal,88,15,Hard,Shooter
+8,Hollow Knight,90,27,Hard,Metroidvania
+9,Stardew Valley,89,53,Easy,Simulation
+10,Cyberpunk 2077,86,25,Medium,RPG
+11,The Witcher 3: Wild Hunt,93,51,Medium,RPG
+12,Fallout 4,87,27,Medium,RPG
+13,Fallout: New Vegas,84,28,Medium,RPG
+14,Mass Effect,91,17,Medium,RPG
+15,Mass Effect 2,96,24,Medium,RPG
+16,Mass Effect 3,93,24,Medium,RPG
+17,Dark Souls,89,42,Hard,RPG
+18,Dark Souls II,91,44,Hard,RPG
+19,Dark Souls III,89,32,Hard,RPG
+20,Sekiro: Shadows Die Twice,90,30,Hard,Action
+21,Bloodborne,92,34,Hard,RPG
+22,God of War,94,21,Medium,Action
+23,God of War Ragnarok,94,26,Medium,Action
+24,The Last of Us,95,15,Medium,Action
+25,The Last of Us Part II,93,24,Medium,Action
+26,Uncharted 4: A Thief's End,93,15,Medium,Adventure
+27,Ghost of Tsushima,83,25,Medium,Action
+28,Marvel's Spider-Man,87,17,Medium,Action
+29,Marvel's Spider-Man 2,90,17,Medium,Action
+30,Horizon Zero Dawn,89,23,Medium,Action
+31,Horizon Forbidden West,88,29,Medium,Action
+32,Control,82,12,Medium,Action
+33,Alan Wake 2,89,19,Medium,Horror
+34,Resident Evil 2,91,9,Medium,Horror
+35,Resident Evil 4,93,16,Medium,Horror
+36,Resident Evil Village,84,10,Medium,Horror
+37,Dead Space,89,12,Medium,Horror
+38,Alien: Isolation,81,18,Hard,Horror
+39,BioShock,96,12,Medium,Shooter
+40,BioShock Infinite,94,11,Medium,Shooter
+41,Half-Life 2,96,13,Medium,Shooter
+42,Portal,90,3,Easy,Puzzle
+43,Celeste,92,8,Hard,Platformer
+44,Cuphead,88,11,Hard,Platformer
+45,Ori and the Blind Forest,88,9,Medium,Metroidvania
+46,Ori and the Will of the Wisps,93,12,Medium,Metroidvania
+47,Super Mario Odyssey,97,13,Easy,Platformer
+48,The Legend of Zelda: Breath of the Wild,97,50,Medium,Adventure
+49,The Legend of Zelda: Tears of the Kingdom,96,59,Medium,Adventure
+50,Metroid Dread,88,9,Hard,Metroidvania
+51,Outer Wilds,85,16,Medium,Adventure
+52,Subnautica,87,30,Medium,Survival
+53,Disco Elysium,91,23,Medium,RPG
+54,Firewatch,81,4,Easy,Adventure
+55,What Remains of Edith Finch,89,2,Easy,Adventure
+56,Inside,93,4,Easy,Puzzle
+57,Limbo,90,4,Medium,Puzzle
+58,The Witness,87,17,Hard,Puzzle
+59,Titanfall 2,89,6,Medium,Shooter
+60,Metro Exodus,82,15,Medium,Shooter

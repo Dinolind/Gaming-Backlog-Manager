@@ -10,7 +10,7 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
 
-            JFrame frame = new JFrame("GameVault");
+            JFrame frame = new JFrame("Archivist");
 
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -18,7 +18,7 @@ public class Main {
             frame.setLocationRelativeTo(null);
 
             JLabel label = new JLabel(
-                    "GameVault - Setup Successful",
+                    "Archivist - Setup Successful",
                     SwingConstants.CENTER
             );
 
