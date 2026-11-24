@@ -1,0 +1,26 @@
+<CodeBlock language="gitignore"># Compiled Java files
+*.class
+out/
+bin/
+build/
+target/
+VS Code and IDE settings
+.vscode/
+.idea/
+*.iml
+Python-generated files
+pycache/
+*.pyc
+.venv/
+Local user data
+data/backlog.csv
+data/completions.csv
+Operating system files
+.DS_Store
+Thumbs.db
+Logs and temporary files
+*.log
+*.tmp
+Submission archives
+*.zip
+</CodeBlock>
