@@ -17,7 +17,7 @@ This application was developed for a Data Structure Design Project.
 ## Custom Data Structures
 
 - **Binary Search Tree:** Stores active backlog games ordered by rating and unique game ID.
-- **Binary Heap Priority Queue:** Ranks games according to their recommendation scores.
+- **Custom Priority Queue:** Ranks games according to their recommendation scores.
 
 ## Performance Comparisons
 
