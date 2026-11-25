@@ -1,8 +1,12 @@
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
-import java.awt.Font;
+import javax.swing.*;
+
+import java.nio.file.Path;
+
+import service.GameCatalog;
+import service.BacklogManager;
+
+import ui.MainFrame;
+import ui.Theme;
 
 public class Main {
 
@@ -10,22 +14,38 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
 
-            JFrame frame = new JFrame("Archivist");
+            try {
 
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                UIManager.setLookAndFeel(
+                    UIManager.getCrossPlatformLookAndFeelClassName()
+                );
 
-            frame.setSize(800, 500);
-            frame.setLocationRelativeTo(null);
+                Theme.apply();
 
-            JLabel label = new JLabel(
-                    "Archivist - Setup Successful",
-                    SwingConstants.CENTER
-            );
+                GameCatalog catalog = new GameCatalog(
+                    Path.of("data", "games.csv")
+                );
 
-            label.setFont(new Font("SansSerif", Font.BOLD, 24));
+                BacklogManager manager = new BacklogManager();
 
-            frame.add(label);
-            frame.setVisible(true);
+                MainFrame frame = new MainFrame(
+                    catalog,
+                    manager
+                );
+
+                frame.setVisible(true);
+
+            } catch (Exception e) {
+
+                e.printStackTrace();
+
+                JOptionPane.showMessageDialog(
+                    null,
+                    "Unable to launch Archivist:\n" + e.getMessage(),
+                    "Startup error",
+                    JOptionPane.ERROR_MESSAGE
+                );
+            }
         });
     }
 }
