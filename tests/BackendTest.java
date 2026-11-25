@@ -75,6 +75,15 @@ public class BackendTest {
 
         check(!manager.completeGame(game, ""),
               "Reject completing absent game");
+
+        check(manager.isCompleted(game),
+      "Recognize completed game");
+
+        check(!manager.addGame(game),
+      "Prevent completed game from reentering backlog");
+
+        check(manager.isBacklogEmpty(),
+      "Backlog remains empty after rejected addition");
     }
 
     private static void testRecommendations() {

@@ -97,8 +97,8 @@ public class StorageManager {
 
         BacklogManager manager = new BacklogManager();
 
-        loadBacklog(catalog, manager);
         loadCompleted(catalog, manager);
+        loadBacklog(catalog, manager);
 
         return manager;
     }

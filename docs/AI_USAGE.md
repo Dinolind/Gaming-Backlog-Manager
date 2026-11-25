@@ -112,4 +112,22 @@ Saved backlog entries are shuffled before being reinserted into the student-writ
 
 No modifications were made to either custom data structure's underlying implementation.
 
+### Stage 8 — Application Integration Testing and Bug Fixes
+
+AI assistance was used to identify solutions to application bugs discovered during manual integration testing and to implement additional collection management functionality.
+
+AI assistance was used to:
+
+- Implement backend validation to prevent completed games from being added to the backlog.
+- Update catalog status indicators to distinguish between available, active, and completed games.
+- Modify the persistence loading order to maintain consistency between the backlog and completion history.
+- Implement completion history removal functionality, including a confirmation dialog and automatic saving.
+- Generate additional regression tests for backend functionality.
+- Troubleshoot graphical interface issues involving button placement and compilation.
+- Provide commands for recompiling the application and executing automated test suites.
+
+The student performed manual application testing, identified functionality issues, and requested the necessary corrections and improvements.
+
+All modifications were confined to application logic, graphical interface components, persistence, and testing. Neither student-written custom data structure was modified during this stage.
+
 </WritingBlock>

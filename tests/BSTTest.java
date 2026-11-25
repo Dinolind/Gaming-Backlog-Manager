@@ -2,6 +2,7 @@ package tests;
 
 import structures.MyBST;
 import model.Game;
+import service.BacklogManager;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ public class BSTTest {
         testRangeSearch();
         testHeight();
         testRandomizedComparison();
+        testRemoveCompletion();
 
         System.out.println();
         System.out.println("All " + passed + " tests passed.");
@@ -441,6 +443,43 @@ public class BSTTest {
         check(true,
               "Match reference across 100 random ranges");
     }
+
+    private static void testRemoveCompletion() {
+
+    BacklogManager manager = new BacklogManager();
+
+    Game game = new Game(
+        1, "Game A", 90, 20, "Medium", "Action"
+    );
+
+    manager.addGame(game);
+    manager.completeGame(game, "Completed.");
+
+    check(manager.isCompleted(game),
+          "Game appears in completion history");
+
+    check(!manager.addGame(game),
+          "Completed game cannot be added");
+
+    check(manager.removeCompletionRecord(
+        manager.getCompletedGames().get(0)),
+        "Remove completion record");
+
+    check(manager.getCompletedCount() == 0,
+          "Completion count decreases");
+
+    check(!manager.isCompleted(game),
+          "Game no longer marked completed");
+
+    check(manager.isBacklogEmpty(),
+          "Removal does not automatically restore backlog");
+
+    check(manager.addGame(game),
+          "Previously completed game can be added again");
+
+    check(!manager.removeCompletionRecord(null),
+          "Reject null completion removal");
+}
 
     private static void check(boolean condition, String name) {
 

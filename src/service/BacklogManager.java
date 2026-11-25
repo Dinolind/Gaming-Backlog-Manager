@@ -17,15 +17,15 @@ public class BacklogManager {
         this.completedGames = new ArrayList<>();
     }
 
-    public boolean addGame(Game game) {
+public boolean addGame(Game game) {
 
-        if (game == null || backlog.contains(game)) {
-            return false;
-        }
-
-        backlog.insert(game);
-        return true;
+    if (game == null || backlog.contains(game) || isCompleted(game)) {
+        return false;
     }
+
+    backlog.insert(game);
+    return true;
+}
 
     public boolean removeGame(Game game) {
 
@@ -92,6 +92,30 @@ public class BacklogManager {
         if (record != null) {
             completedGames.add(record);
         }
+    }
+
+    public boolean isCompleted(Game game) {
+
+    if (game == null) {
+        return false;
+    }
+
+    for (CompletionRecord record : completedGames) {
+        if (record.getGame().equals(game)) {
+            return true;
+        }
+    }
+
+    return false;
+    }
+
+    public boolean removeCompletionRecord(CompletionRecord record) {
+
+    if (record == null) {
+        return false;
+    }
+
+    return completedGames.remove(record);
     }
 
     public int getBacklogSize() {
