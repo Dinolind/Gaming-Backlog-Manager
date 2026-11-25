@@ -4,6 +4,7 @@ import java.nio.file.Path;
 
 import service.GameCatalog;
 import service.BacklogManager;
+import service.StorageManager;
 
 import ui.MainFrame;
 import ui.Theme;
@@ -26,11 +27,16 @@ public class Main {
                     Path.of("data", "games.csv")
                 );
 
-                BacklogManager manager = new BacklogManager();
+                StorageManager storage =
+                    new StorageManager(Path.of("data"));
+
+                BacklogManager manager =
+                    storage.load(catalog);
 
                 MainFrame frame = new MainFrame(
                     catalog,
-                    manager
+                    manager,
+                    storage
                 );
 
                 frame.setVisible(true);
@@ -41,7 +47,8 @@ public class Main {
 
                 JOptionPane.showMessageDialog(
                     null,
-                    "Unable to launch Archivist:\n" + e.getMessage(),
+                    "Unable to launch Archivist:\n" +
+                        e.getMessage(),
                     "Startup error",
                     JOptionPane.ERROR_MESSAGE
                 );

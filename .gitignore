@@ -23,4 +23,8 @@ Logs and temporary files
 *.tmp
 Submission archives
 *.zip
+# Personal application data
+data/backlog.csv
+data/completed.csv
+data/*.tmp
 </CodeBlock>

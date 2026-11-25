@@ -8,6 +8,8 @@ import model.CompletionRecord;
 import service.GameCatalog;
 import service.BacklogManager;
 import service.RecommendationEngine;
+import service.StorageManager;
+import java.io.IOException;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -21,11 +23,13 @@ import java.util.List;
 import java.util.TreeSet;
 import java.util.Locale;
 
+
 public class MainFrame extends JFrame {
 
     private final GameCatalog catalog;
     private final BacklogManager manager;
     private final RecommendationEngine engine;
+    private final StorageManager storage;
 
     private final CardLayout cardLayout;
     private final JPanel pages;
@@ -85,11 +89,13 @@ public class MainFrame extends JFrame {
     // =========================================
 
     public MainFrame(
-            GameCatalog catalog,
-            BacklogManager manager) {
+        GameCatalog catalog,
+        BacklogManager manager,
+        StorageManager storage) { {
 
         this.catalog = catalog;
         this.manager = manager;
+        this.storage = storage;
         this.engine = new RecommendationEngine();
 
         this.cardLayout = new CardLayout();
@@ -107,7 +113,36 @@ public class MainFrame extends JFrame {
         setSize(1200, 800);
         setMinimumSize(new Dimension(900, 650));
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+addWindowListener(new java.awt.event.WindowAdapter() {
+
+    @Override
+    public void windowClosing(
+            java.awt.event.WindowEvent e) {
+
+        if (saveData()) {
+
+            dispose();
+            System.exit(0);
+
+        } else {
+
+            int answer = JOptionPane.showConfirmDialog(
+                MainFrame.this,
+                "Saving failed. Exit anyway?",
+                "Unsaved changes",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if (answer == JOptionPane.YES_OPTION) {
+
+                dispose();
+                System.exit(0);
+            }
+        }
+    }
+});
         setLocationRelativeTo(null);
 
         getContentPane().setBackground(Theme.BACKGROUND);
@@ -127,6 +162,7 @@ public class MainFrame extends JFrame {
 
         refreshAll();
         showPage("Catalog");
+    }
     }
 
     // =========================================
@@ -588,34 +624,37 @@ public class MainFrame extends JFrame {
         );
     }
 
-    private void addSelectedGame() {
+private void addSelectedGame() {
 
-        int row = catalogTable.getSelectedRow();
+    int row = catalogTable.getSelectedRow();
 
-        if (row < 0) {
+    if (row < 0) {
 
-            showError("Select a game first.");
+        showError("Select a game first.");
+        return;
+    }
 
-            return;
-        }
+    Game game = visibleCatalog.get(row);
 
-        Game game = visibleCatalog.get(row);
+    if (manager.addGame(game)) {
 
-        if (manager.addGame(game)) {
+        refreshAll();
 
-            refreshAll();
+        if (saveData()) {
 
             setStatus(
-                "Added " + game.getTitle() + " to backlog."
-            );
-
-        } else {
-
-            showError(
-                "This game is already in your backlog."
+                "Added " + game.getTitle() +
+                " to backlog. Saved."
             );
         }
+
+    } else {
+
+        showError(
+            "This game is already in your backlog."
+        );
     }
+}
 
     // =========================================
     // BACKLOG
@@ -883,36 +922,39 @@ public class MainFrame extends JFrame {
 
     private void removeSelectedGame() {
 
-        int row = backlogTable.getSelectedRow();
+    int row = backlogTable.getSelectedRow();
 
-        if (row < 0) {
+    if (row < 0) {
 
-            showError("Select a game first.");
+        showError("Select a game first.");
+        return;
+    }
 
-            return;
-        }
+    Game game = visibleBacklog.get(row);
 
-        Game game = visibleBacklog.get(row);
+    int answer = JOptionPane.showConfirmDialog(
+        this,
+        "Remove " + game.getTitle() +
+            " from your backlog?",
+        "Confirm removal",
+        JOptionPane.YES_NO_OPTION
+    );
 
-        int answer = JOptionPane.showConfirmDialog(
-            this,
-            "Remove " + game.getTitle() +
-                " from your backlog?",
-            "Confirm removal",
-            JOptionPane.YES_NO_OPTION
-        );
+    if (answer == JOptionPane.YES_OPTION) {
 
-        if (answer == JOptionPane.YES_OPTION) {
+        manager.removeGame(game);
 
-            manager.removeGame(game);
+        refreshAll();
 
-            refreshAll();
+        if (saveData()) {
 
             setStatus(
-                "Removed " + game.getTitle() + "."
+                "Removed " + game.getTitle() +
+                ". Saved."
             );
         }
     }
+}
 
     private void completeSelectedGame() {
 
@@ -971,14 +1013,18 @@ public class MainFrame extends JFrame {
             return;
         }
 
-        if (manager.completeGame(game, notes.getText())) {
+if (manager.completeGame(game, notes.getText())) {
 
-            refreshAll();
+    refreshAll();
 
-            setStatus(
-                "Completed " + game.getTitle() + "."
-            );
-        }
+    if (saveData()) {
+
+        setStatus(
+            "Completed " + game.getTitle() +
+            ". Saved."
+        );
+    }
+}
     }
 
     // =========================================
@@ -1560,4 +1606,31 @@ public class MainFrame extends JFrame {
             "Generate recommendations from your current backlog."
         );
     }
+
+    // =========================================
+    // Persistent Storage
+    // =========================================
+
+    private boolean saveData() {
+
+    try {
+
+        storage.save(manager);
+        return true;
+
+    } catch (IOException e) {
+
+        e.printStackTrace();
+
+        setStatus("Unable to save changes.");
+
+        showError(
+            "Unable to save your collection.\n" +
+            "Your changes are still in memory.\n\n" +
+            e.getMessage()
+        );
+
+        return false;
+    }
+}
 }
