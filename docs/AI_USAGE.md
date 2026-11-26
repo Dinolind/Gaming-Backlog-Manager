@@ -170,4 +170,16 @@ The original experimental data was preserved, including anomalous measurements. 
 
 Neither custom data structure was modified during this stage.
 
+### Stage 11 — Project Documentation
+
+AI assistance was used to draft and organize the system design description, performance evaluation, and README.
+
+The documentation describes the application architecture, custom data structure interfaces and invariants, Java standard-library comparisons, experimental methodology, measured results, theoretical complexity, curve-fitting results, and limitations.
+
+The performance discussion was based on the benchmark CSVs and analysis outputs rather than fabricated timing data. AI also reviewed the original assignment and proposal to align the written deliverables with project requirements.
+
+The student is responsible for reviewing the documentation against the final source code, confirming the accuracy of all claims, and understanding the implementation and analysis.
+
+Neither required custom data structure was generated or modified during this stage.
+
 </WritingBlock>
