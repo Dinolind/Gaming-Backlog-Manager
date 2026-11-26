@@ -130,4 +130,24 @@ The student performed manual application testing, identified functionality issue
 
 All modifications were confined to application logic, graphical interface components, persistence, and testing. Neither student-written custom data structure was modified during this stage.
 
+### Stage 9 — Performance Benchmarking and Experimental Data Collection
+
+AI assistance was used to design the experimental methodology, generate benchmarking code, and review experimental results for the two student-written custom data structures.
+
+AI assistance was used to:
+
+- Establish theoretical time complexity expectations for each data structure and operation.
+- Generate `BSTBenchmark.java` and `PQBenchmark.java`.
+- Develop benchmark adapters for the custom data structures and Java standard library implementations.
+- Generate reproducible synthetic datasets using fixed random seeds.
+- Implement JVM warmup trials, repeated measurements, correctness checks, and CSV result collection.
+- Design input-order sensitivity experiments for both custom data structures.
+- Develop a top-five recommendation benchmark reflecting Archivist's application functionality.
+- Provide commands for compiling and executing benchmarks and recording the experimental environment.
+- Analyze preliminary experimental results and identify measurement limitations, including likely JVM optimization artifacts in the repeated peek benchmark.
+
+The student executed the benchmarks locally and collected the experimental data. All reported measured performance results originated from these local benchmark executions rather than AI-generated or simulated timing data.
+
+Neither student-written custom data structure was modified during benchmark development or experimental data collection.
+
 </WritingBlock>
