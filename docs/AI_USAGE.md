@@ -150,4 +150,24 @@ The student executed the benchmarks locally and collected the experimental data.
 
 Neither student-written custom data structure was modified during benchmark development or experimental data collection.
 
+### Stage 10 — Performance Visualization and Curve Fitting
+
+AI assistance was used to generate a reproducible Python analysis script for processing and visualizing the experimental benchmark results.
+
+AI assistance was used to:
+
+- Generate `scripts/analyze.py`.
+- Calculate median execution times and interquartile ranges across repeated trials.
+- Generate performance graphs comparing the custom data structures with Java standard library implementations.
+- Fit mathematical functions corresponding to theoretical time complexities using least-squares regression.
+- Calculate coefficients of determination (R²).
+- Generate performance summary tables and curve-fitting results.
+- Identify strong and weak theoretical fits and discuss possible experimental limitations.
+
+All visualizations and curve-fitting calculations were derived from the benchmark CSV files produced by the student's local execution of the Java benchmarking programs. No experimental timing measurements were fabricated or replaced.
+
+The original experimental data was preserved, including anomalous measurements. Peek measurements were excluded from curve fitting because of suspected JVM optimization effects.
+
+Neither custom data structure was modified during this stage.
+
 </WritingBlock>
