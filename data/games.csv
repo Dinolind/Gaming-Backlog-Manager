@@ -59,3 +59,193 @@ id,title,rating,completionHours,difficulty,genre
 58,The Witness,87,17,Hard,Puzzle
 59,Titanfall 2,89,6,Medium,Shooter
 60,Metro Exodus,82,15,Medium,Shooter
+61,Dragon Age: Origins,91,40,Medium,RPG
+62,Dragon Age II,79,26,Medium,RPG
+63,Dragon Age: Inquisition,85,47,Medium,RPG
+64,Dragon Age: The Veilguard,80,30,Medium,RPG
+65,The Elder Scrolls IV: Oblivion,94,28,Medium,RPG
+66,The Elder Scrolls III: Morrowind,89,45,Medium,RPG
+67,Fallout 3,91,23,Medium,RPG
+68,Fallout,88,16,Medium,RPG
+69,Fallout 2,86,30,Hard,RPG
+70,The Outer Worlds,82,14,Medium,RPG
+71,Starfield,78,23,Medium,RPG
+72,Kingdom Come: Deliverance,80,42,Medium,RPG
+73,Kingdom Come: Deliverance II,88,55,Medium,RPG
+74,Divinity: Original Sin,86,60,Hard,RPG
+75,Divinity: Original Sin 2,93,60,Hard,RPG
+76,Pillars of Eternity,89,36,Medium,RPG
+77,Pillars of Eternity II: Deadfire,88,42,Medium,RPG
+78,Pathfinder: Kingmaker,76,80,Hard,RPG
+79,Pathfinder: Wrath of the Righteous,84,100,Hard,RPG
+80,Final Fantasy VII,92,37,Medium,RPG
+81,Final Fantasy VII Remake,88,33,Medium,RPG
+82,Final Fantasy VII Rebirth,92,45,Medium,RPG
+83,Final Fantasy VIII,87,40,Medium,RPG
+84,Final Fantasy IX,92,39,Medium,RPG
+85,Final Fantasy X,92,46,Medium,RPG
+86,Final Fantasy XII,89,61,Medium,RPG
+87,Final Fantasy XV,81,28,Medium,RPG
+88,Final Fantasy XVI,86,36,Medium,RPG
+89,Persona 3 Reload,89,64,Medium,RPG
+90,Persona 4 Golden,92,69,Medium,RPG
+91,Persona 5 Royal,95,103,Medium,RPG
+92,Metaphor: ReFantazio,93,65,Medium,RPG
+93,Chrono Trigger,95,23,Medium,RPG
+94,Dragon Quest XI S,91,58,Medium,RPG
+95,Octopath Traveler,84,61,Medium,RPG
+96,Octopath Traveler II,88,60,Medium,RPG
+97,Xenoblade Chronicles: Definitive Edition,89,52,Medium,RPG
+98,Xenoblade Chronicles 2,83,65,Medium,RPG
+99,Xenoblade Chronicles 3,89,62,Medium,RPG
+100,NieR: Automata,90,22,Medium,RPG
+101,NieR Replicant,83,20,Medium,RPG
+102,Lies of P,86,29,Hard,RPG
+103,Nioh,88,36,Hard,RPG
+104,Nioh 2,87,45,Hard,RPG
+105,Monster Hunter: World,90,48,Medium,RPG
+106,Monster Hunter Rise,87,22,Medium,RPG
+107,South Park: The Stick of Truth,85,12,Medium,RPG
+108,South Park: The Fractured but Whole,81,17,Medium,RPG
+109,Grand Theft Auto V,96,32,Medium,Action
+110,Grand Theft Auto IV,94,28,Medium,Action
+111,Grand Theft Auto: San Andreas,93,31,Medium,Action
+112,Red Dead Redemption,94,18,Medium,Action
+113,Mafia: Definitive Edition,79,11,Medium,Action
+114,Mafia II,78,12,Medium,Action
+115,Sleeping Dogs,85,15,Medium,Action
+116,Watch Dogs,78,20,Medium,Action
+117,Watch Dogs 2,82,20,Medium,Action
+118,Assassin's Creed II,90,19,Medium,Action
+119,Assassin's Creed Brotherhood,89,15,Medium,Action
+120,Assassin's Creed IV: Black Flag,87,23,Medium,Action
+121,Assassin's Creed Origins,85,30,Medium,Action
+122,Assassin's Creed Odyssey,84,45,Medium,Action
+123,Assassin's Creed Valhalla,80,61,Medium,Action
+124,Assassin's Creed Mirage,76,14,Medium,Action
+125,Batman: Arkham Asylum,91,12,Medium,Action
+126,Batman: Arkham City,94,13,Medium,Action
+127,Batman: Arkham Knight,88,17,Medium,Action
+128,Middle-earth: Shadow of Mordor,85,16,Medium,Action
+129,Middle-earth: Shadow of War,81,21,Medium,Action
+130,Devil May Cry 3,90,12,Medium,Action
+131,Devil May Cry 5,89,11,Medium,Action
+132,Metal Gear Rising: Revengeance,84,7,Hard,Action
+133,Bayonetta,90,12,Medium,Action
+134,Bayonetta 2,91,10,Medium,Action
+135,Metal Gear Solid V: The Phantom Pain,92,46,Medium,Action
+136,Metal Gear Solid 3: Snake Eater,93,16,Medium,Action
+137,Hitman World of Assassination,87,25,Medium,Action
+138,Just Cause 3,75,18,Medium,Action
+139,Mad Max,74,20,Medium,Action
+140,Yakuza 0,90,31,Medium,Action
+141,Yakuza Kiwami,81,18,Medium,Action
+142,Yakuza: Like a Dragon,85,46,Medium,RPG
+143,Like a Dragon: Infinite Wealth,89,60,Medium,RPG
+144,Judgment,83,27,Medium,Action
+145,Lost Judgment,85,25,Medium,Action
+146,Darksiders,83,17,Medium,Action
+147,Darksiders II,84,22,Medium,Action
+148,Ryse: Son of Rome,63,6,Medium,Action
+149,The Order: 1886,64,7,Medium,Action
+150,Gotham Knights,66,16,Medium,Action
+151,Sifu,81,10,Hard,Action
+152,Hi-Fi Rush,89,11,Medium,Action
+153,Half-Life,95,12,Medium,Shooter
+154,Black Mesa,85,15,Medium,Shooter
+155,Half-Life: Alyx,93,12,Medium,Shooter
+156,Doom (2016),86,12,Medium,Shooter
+157,Doom 3,86,11,Medium,Shooter
+158,Halo: Combat Evolved,95,10,Medium,Shooter
+159,Halo 2,92,9,Medium,Shooter
+160,Halo 3,94,8,Medium,Shooter
+161,Halo: Reach,91,8,Medium,Shooter
+162,Halo Infinite,85,11,Medium,Shooter
+163,Gears of War,93,9,Medium,Shooter
+164,Gears of War 2,93,10,Medium,Shooter
+165,Gears 5,84,11,Medium,Shooter
+166,Call of Duty 4: Modern Warfare,94,7,Medium,Shooter
+167,Call of Duty: Black Ops,87,7,Medium,Shooter
+168,Call of Duty: Modern Warfare 2 (2009),92,7,Medium,Shooter
+169,Wolfenstein: The New Order,84,12,Medium,Shooter
+170,Wolfenstein II: The New Colossus,86,11,Medium,Shooter
+171,Metro 2033 Redux,82,10,Medium,Shooter
+172,Metro: Last Light Redux,85,10,Medium,Shooter
+173,BioShock 2,88,11,Medium,Shooter
+174,Prey (2017),84,16,Medium,Shooter
+175,Dishonored,91,12,Medium,Shooter
+176,Dishonored 2,88,13,Medium,Shooter
+177,Deathloop,87,17,Medium,Shooter
+178,Borderlands,83,23,Medium,Shooter
+179,Borderlands 2,89,31,Medium,Shooter
+180,Borderlands 3,81,23,Medium,Shooter
+181,Far Cry 3,89,16,Medium,Shooter
+182,Far Cry 4,84,18,Medium,Shooter
+183,Far Cry 5,79,18,Medium,Shooter
+184,Far Cry 6,74,23,Medium,Shooter
+185,Spec Ops: The Line,78,6,Medium,Shooter
+186,Crysis,90,10,Medium,Shooter
+187,Rage 2,69,11,Medium,Shooter
+188,Alan Wake,83,11,Medium,Horror
+189,Resident Evil 7: Biohazard,86,10,Medium,Horror
+190,Resident Evil 3 (2020),79,6,Medium,Horror
+191,Resident Evil 5,83,12,Medium,Horror
+192,Resident Evil 6,67,22,Medium,Horror
+193,Silent Hill 2,89,8,Hard,Horror
+194,Silent Hill 2 (2024),87,16,Medium,Horror
+195,The Evil Within,77,16,Medium,Horror
+196,The Evil Within 2,82,14,Medium,Horror
+197,Amnesia: The Dark Descent,85,8,Hard,Horror
+198,SOMA,85,9,Medium,Horror
+199,Outlast,79,5,Medium,Horror
+200,Outlast 2,75,8,Medium,Horror
+201,Until Dawn,80,8,Medium,Horror
+202,The Quarry,78,10,Medium,Horror
+203,Journey,92,2,Easy,Adventure
+204,Abzu,82,2,Easy,Adventure
+205,The Stanley Parable: Ultra Deluxe,89,4,Easy,Adventure
+206,Gone Home,85,2,Easy,Adventure
+207,Life Is Strange,84,14,Easy,Adventure
+208,Life Is Strange: True Colors,81,10,Easy,Adventure
+209,Detroit: Become Human,80,12,Easy,Adventure
+210,Death Stranding,83,40,Medium,Adventure
+211,Uncharted: Drake's Fortune,88,8,Medium,Adventure
+212,Uncharted 2: Among Thieves,96,10,Medium,Adventure
+213,Uncharted 3: Drake's Deception,92,9,Medium,Adventure
+214,Uncharted: The Lost Legacy,85,7,Medium,Adventure
+215,Tomb Raider (2013),86,12,Medium,Adventure
+216,Rise of the Tomb Raider,88,14,Medium,Adventure
+217,Shadow of the Tomb Raider,79,13,Medium,Adventure
+218,A Short Hike,88,2,Easy,Adventure
+219,Stray,83,5,Easy,Adventure
+220,Gris,85,4,Easy,Adventure
+221,Spiritfarer,87,26,Easy,Adventure
+222,The Legend of Zelda: Ocarina of Time,98,27,Medium,Adventure
+223,The Legend of Zelda: Majora's Mask,95,21,Medium,Adventure
+224,The Legend of Zelda: The Wind Waker,95,29,Medium,Adventure
+225,The Legend of Zelda: Twilight Princess,94,37,Medium,Adventure
+226,Super Mario Galaxy,97,15,Medium,Platformer
+227,Super Mario Galaxy 2,97,13,Medium,Platformer
+228,Super Mario Bros. Wonder,92,10,Easy,Platformer
+229,Rayman Legends,91,10,Medium,Platformer
+230,Super Meat Boy,90,10,Hard,Platformer
+231,Psychonauts,87,12,Medium,Platformer
+232,Psychonauts 2,90,15,Medium,Platformer
+233,A Hat in Time,85,10,Medium,Platformer
+234,Crash Bandicoot 4: It's About Time,85,10,Medium,Platformer
+235,Blasphemous,81,14,Hard,Metroidvania
+236,Blasphemous 2,84,16,Hard,Metroidvania
+237,Castlevania: Symphony of the Night,93,9,Medium,Metroidvania
+238,Super Metroid,94,8,Medium,Metroidvania
+239,Dead Cells,89,15,Hard,Roguelike
+240,Slay the Spire,89,12,Hard,Roguelike
+241,The Binding of Isaac: Rebirth,88,15,Hard,Roguelike
+242,Enter the Gungeon,85,21,Hard,Roguelike
+243,Risk of Rain 2,85,12,Hard,Roguelike
+244,Returnal,86,20,Hard,Roguelike
+245,The Talos Principle,86,16,Medium,Puzzle
+246,The Talos Principle 2,89,20,Medium,Puzzle
+247,Sid Meier's Civilization VI,88,24,Medium,Strategy
+248,PowerWash Simulator,85,40,Easy,Simulation
+249,Forza Horizon 5,92,20,Medium,Racing
+250,The Forest,83,15,Medium,Survival

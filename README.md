@@ -4,7 +4,7 @@ A Java Swing gaming backlog manager built for the Data Structure Design Project.
 
 ## Features
 
-- Browse and search a preloaded game catalog.
+- Browse and search a preloaded catalog of 250 unique games.
 - Add and remove games from the backlog and filter by rating.
 - Generate up to five recommendations based on rating, completion time, difficulty and genre.
 - Mark games completed, record dates and notes, and remove completion records.
@@ -42,7 +42,7 @@ javac -d out @sources.txt && java -cp out Main
 4. In History, view notes or remove a completion record. Removing a record makes the game available in the catalog again.
 5. Close the application normally. Changes are automatically saved.
 
-`data/games.csv` is required. The application generates `data/backlog.csv` and `data/completed.csv` as needed. To reset a collection, close the application, back up both personal files, then remove them. Do not delete games.csv. Personal save files should not be included in a clean submission.
+`data/games.csv` is required and contains 250 games. The original 60 entries and IDs were preserved when the catalog was expanded; new ratings, completion times and difficulty labels are illustrative estimates. The application generates `data/backlog.csv` and `data/completed.csv` as needed. To reset a collection, close the application, back up both personal files, then remove them. Do not delete games.csv. Personal save files should not be included in a clean submission.
 
 ## Automated tests
 
@@ -82,7 +82,7 @@ src/                   Java application source
   Main.java            Application entry point
 tests/                 Automated correctness tests
 benchmarks/            Java performance experiments
-data/games.csv          Required game catalog
+data/games.csv          Required 250-game catalog
 scripts/analyze.py      Reproducible analysis
 results/               Raw CSVs, environment, summaries and fits
   plots/               Performance and curve-fitting figures

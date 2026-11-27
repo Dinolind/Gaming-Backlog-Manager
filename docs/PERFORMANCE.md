@@ -1,135 +1,174 @@
-# Archivist — Performance Evaluation
+# Archivist — Performance Analysis
 
-## Objective
+## 1. How the experiments were designed
 
-This evaluation compares the student-written unbalanced binary search tree (MyBST) and sorted-array priority queue (MyPriorityQueue) with Java standard-library alternatives. The goal is to assess correctness, scalability, and suitability for a gaming backlog manager, not simply to identify the fastest implementation.
+The goal was to determine how our custom BST and sorted array priority queue compare with Java's library classes, and whether measured growth agrees with theoretical complexity.
 
-## Experimental methodology
+| Setting | Method |
+|---|---|
+| Main input sizes | 100, 500, 1,000, 5,000, 10,000, 50,000, 100,000 |
+| Trials | 2 warmups and 5 measured runs per configuration |
+| Input | Synthetic games with unique IDs, ratings 0–100, scores 0–4 for PQ |
+| Timing | System.nanoTime(); JVM -Xms512m -Xmx2g |
+| Fairness | Identical inputs within each trial, fixed seeds, rotated implementation order in main tests |
+| Results | Median time and interquartile range (middle 50% of trials) |
 
-`benchmarks/BSTBenchmark.java` compares MyBST with TreeSet (red-black tree) and LinkedList (duplicate-checked, with sorted range results). `benchmarks/PQBenchmark.java` compares MyPriorityQueue with PriorityQueue configured to return the highest-priority game first. Adapters provide equivalent workloads without changing the custom structures. Synthetic games have unique positive IDs, uniformly generated integer ratings from 0 to 100, and completion times from 1 to 100 hours. Priority scores range from 0 to 4. All implementations receive identical data within each trial. Seeds are derived from 42, dataset size, and trial number.
+We collected 480 BST and 360 priority queue measurements. Data generation, input sorting, printing and correctness checks were outside timed regions. The machine details should be recorded in `results/environment.txt`.
 
-The main dataset sizes are 100, 500, 1,000, 5,000, 10,000, 50,000, and 100,000. LinkedList and MyPriorityQueue are capped at 10,000 because of quadratic construction costs; these are precautionary limits, not demonstrated maximum capacities. BST input-order experiments use 100, 250, 500, 1,000, and 2,000 elements to limit the cost and recursion depth of degenerate trees. PQ input-order experiments use 100, 500, 1,000, and 5,000 elements. Each configuration includes two unreported warmups and five measured trials. Implementation order rotates in the main experiments. Elapsed time is measured with System.nanoTime(), using JVM options `-Xms512m -Xmx2g`. See `results/environment.txt` for the local machine and Java version (verify this file is included).
+**Coverage limitation:** LinkedList and the custom priority queue were capped at 10,000 in the main tests as a precaution against quadratic construction. Only MyBST, TreeSet and Java PriorityQueue reached 100,000. Thus not every implementation reaches all four minimum sizes in the assignment. BST input-order tests used 100, 250, 500, 1,000 and 2,000; PQ order tests used 100, 500, 1,000 and 5,000. These caps are not proven capacity limits.
 
-The BST benchmark builds an empty structure, performs 1,000 searches (500 hits and 500 misses), performs 100 inclusive rating-range queries spanning five rating values, then removes up to 1,000 randomly selected games. The PQ benchmark builds an empty queue, performs 100,000 repeated peeks, drains the entire queue, and separately measures construction plus extraction of five games. Scores are precomputed. Input generation, sorting of input workloads, output, and post-operation correctness verification are outside timed intervals; result construction and LinkedList range-result sorting are inside them.
+## 2. Fair comparison with Java
 
-The raw CSVs contain 480 BST and 360 PQ measurements. The analysis uses medians and interquartile ranges rather than the originally proposed arithmetic means because timings exhibit substantial variability. The original trials remain available. `scripts/analyze.py` creates 12 primary plots and 11 fit plots and exports summary and fit tables. Values below are medians across five trials unless stated otherwise.
+We used adapters so each implementation performed equivalent operations through its public API.
 
-## Correctness
+| Difference | How we handled it |
+|---|---|
+| LinkedList allows duplicates | Check membership before insertion, matching the unique-game rule |
+| TreeSet has no custom rating range method | Use tailSet and stop above the maximum rating |
+| LinkedList has no ordered range method | Scan, collect and sort matching games to match tree output |
+| Java PriorityQueue returns its least element | Reverse the priority comparator to return the highest priority first |
+| TreeSet hides its internal height | Record height only for MyBST; do not access private fields |
 
-The automated tests cover model behavior, tree and queue operations, application logic, and persistence. The BST benchmark checks insertion size, successful search count, range-result counts across implementations, and removal of the requested elements. The PQ benchmark compares the entire poll sequence and top-five results against an independently sorted reference and verifies peek behavior and sizes. These checks complement the standalone tests; matching range counts alone do not establish equality of all returned elements. Run the test suites before submission to confirm the final source passes.
+Random input is our main workload because users need not add games in rating order and recommendation scores vary. Sorted input tests expose the effect of ordering. PQ tests also use descending priority. These synthetic inputs approximate rather than reproduce actual user behavior. Separate correctness tests cover duplicates; the performance datasets use unique IDs.
 
-## Binary search tree
+## 3. Binary search tree results
 
-Let n be the current number of elements, h the tree height, and k the number returned by a range query.
+We compared MyBST, TreeSet and LinkedList. The benchmark builds each structure, runs 1,000 lookups (half successful), executes 100 rating-range queries and removes up to 1,000 games.
 
-| Operation | MyBST | TreeSet | LinkedList baseline |
+| Operation | MyBST expected / worst | TreeSet | LinkedList |
 |---|---|---|---|
-| Insert, search, remove | O(h+1); expected O(log n) under random insertion; worst O(n) | O(log n) | O(n) with duplicate checking on insert |
-| Sorted range query | O(h+1+k) | O(log n+k) | O(n+k log k) worst case |
-| Storage | O(n) | O(n) | O(n) |
+| Insert | O(log n) / O(n) | O(log n) | O(n), with duplicate check |
+| Search | O(log n) / O(n) | O(log n) | O(n) |
+| Remove | O(log n) / O(n) | O(log n) | O(n) |
+| Range search | O(log n + k) / O(n) | O(log n + k) | O(n + k log k) |
 
-Repeated construction is expected O(n log n) for randomly inserted MyBST, O(n²) for sorted MyBST, O(n log n) upper bound for TreeSet, and O(n²) for duplicate-checked LinkedList. An unrestricted linked-list append would be O(1), but would not provide equivalent uniqueness behavior.
+Here k is the number of matching games. Random BST bounds assume random insertion. Range searches return roughly a fixed fraction of the dataset in these tests, so output size grows with n.
 
-### Main results
+### Insertion
 
-| Operation at n=10,000 | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
-|---|---:|---:|---:|
-| Insert | 294.70 | 249.09 | 9,926.93 |
-| Search | 190.10 | 222.20 | 12,671.30 |
-| Remove | 286.50 | 212.10 | 7,927.00 |
-| Range search | 12,142 | 12,802 | 142,601 |
+![BST insertion](../results/plots/bst_insert.png)
+
+The trees avoid the sequential duplicate check needed by LinkedList. At 10,000 games, median insertion was 295 ns for MyBST, 249 ns for TreeSet and 9,927 ns for LinkedList.
+
+### Search
 
 ![BST search](../results/plots/bst_search.png)
 
-At 10,000 games, MyBST search is about 66.7 times faster than LinkedList search. The linked list must scan elements sequentially, while the tree can discard one subtree at each comparison. At 100,000 games, MyBST and TreeSet search take 469.4 and 406.2 ns respectively. The custom tree is competitive but does not consistently outperform the balanced library structure. At that size, MyBST removal and range queries record 782.6 and 295,872 ns, compared with 948.3 and 375,607 ns for TreeSet; these are workload-specific medians, not universal advantages.
+At 10,000 games, MyBST took 190 ns per search compared with 222 ns for TreeSet and 12,671 ns for LinkedList. Our BST was about 67 times faster than the list. Tree-based searches scale much better than sequential searches, although the measured tree timings do not cleanly fit logarithmic curves.
 
-Range queries return approximately 5/101 of the games under the synthetic rating distribution, so k grows proportionally with n. Consequently, the trees' output-sensitive O(log n+k) expected behavior is approximately linear in this experiment. LinkedList additionally sorts matches to produce equivalent ordered output. This explains why the fitting script uses linear models for tree range queries and an n log n reference for the list. The remaining plots are `bst_insert.png`, `bst_remove.png`, and `bst_range_search.png` in `results/plots/`.
+### Removal
 
-### Input order and height
+![BST removal](../results/plots/bst_remove.png)
+
+At 10,000 games, MyBST took 287 ns, TreeSet 212 ns and LinkedList 7,927 ns per removal. The trees generally avoid scanning the entire collection. The benchmark measures removals from a shrinking structure, not a fixed-size tree.
+
+### Rating range search
+
+![BST range search](../results/plots/bst_range_search.png)
+
+At 10,000 games, MyBST took 12,142 ns per query, TreeSet 12,802 ns and LinkedList 142,601 ns. The trees can skip irrelevant keys, whereas the list scans all entries and sorts matching games. Returning more results also increases time.
+
+### Effect of insertion order
+
+![BST input order](../results/plots/bst_input_order.png)
 
 ![BST height](../results/plots/bst_height.png)
 
-![BST insertion order](../results/plots/bst_input_order.png)
+At 2,000 games, sorted insertion was about 19 times slower than random insertion for MyBST. Random insertion produced a median height of 24, while sorted insertion produced a height of 1,999. TreeSet did not show the same penalty because it balances itself. This is why Archivist shuffles saved backlog entries before rebuilding its BST.
 
-At n=2,000, random insertion produces median height 24, whereas sorted insertion produces height 1,999. Sorted insertion takes 3,669.2 ns per game versus 192.25 ns for random insertion (about 19.1 times slower). TreeSet takes 131.6 ns with sorted input and 155.25 ns with random input at the same size. A sorted sequence creates a single branch in MyBST, while rotations in a red-black tree limit its height. This is also why the application shuffles persisted backlog entries before reinsertion. Randomization does not guarantee balance.
+## 4. Priority queue results
 
-## Priority queue
+We compared our sorted array with Java's binary heap. We timed building the queue, draining it, repeated peek, and building a fresh queue to retrieve five recommendations. Games were pre-scored.
 
-| Operation | MyPriorityQueue | PriorityQueue |
+| Operation | Sorted array | Java heap |
 |---|---|---|
-| Offer | O(n) worst case, O(1) amortized for ascending input | O(log n) amortized upper bound; resizing can cost O(n) |
-| Peek | O(1) | O(1) |
+| Offer | O(n) worst case | O(log n) amortized upper bound |
 | Poll | O(1) | O(log n) worst case |
-| Build by repeated offers | O(n²) worst/expected random | O(n log n) worst-case upper bound; expected O(n) for random priority order |
-| Retrieve five from built queue | O(1) | O(log n) upper bound |
-| Storage | O(n) | O(n) |
+| Peek | O(1) | O(1) |
+| Build and poll five | O(n²) worst case | O(n log n) upper bound |
 
-The custom queue stores elements from lowest to highest priority. Insertion may shift many references to preserve order, but removal and peek access the final occupied position. Java uses a heap, which avoids maintaining a fully sorted array.
-
-### Main results
-
-| Operation at n=10,000 | MyPriorityQueue | PriorityQueue |
-|---|---:|---:|
-| Offer (ns/op) | 10,427.81 | 111.46 |
-| Poll (ns/op) | 36.21 | 444.41 |
-| Build and retrieve top five (ms) | 86.8816 | 1.1987 |
+### Insertion
 
 ![PQ insertion](../results/plots/pq_offer.png)
 
+At 10,000 games, the custom queue took 10,428 ns per offer, versus 111 ns for Java. Java was about 94 times faster. Maintaining a sorted array requires shifting entries, while a heap usually moves only a few elements for random input.
+
+### Removal
+
 ![PQ removal](../results/plots/pq_poll.png)
 
-Java's queue is about 93.6 times faster at insertion at n=10,000. The custom queue is about 12.3 times faster at removal, consistent with constant-time access to the last element. The removal experiment drains the queue, so the values represent average cost over decreasing queue sizes, not a fixed-size deletion. Timing variation precludes treating these ratios as universal constants.
+At 10,000 games, the custom queue took 36 ns per poll and Java took 444 ns. Our queue was about 12 times faster, because the highest-priority element is already at the end of the array. These timings average the cost of draining the entire queue.
 
-![Top-five workload](../results/plots/pq_top_five_fit.png)
+### Peek
 
-Java is about 72.5 times faster for the complete top-five workload at n=10,000. Construction dominates because only five elements are retrieved. At n=100, the medians are 0.0646 ms and 0.0373 ms, respectively. Both are small relative to human interaction time, suggesting the custom design is adequate for the current 60-game catalog. These measurements exclude scoring, filtering, and GUI overhead. The Java heap is preferable for large or frequently rebuilt queues; a sorted array is attractive for workloads with cheap ordered insertion or many removals after construction.
+![PQ peek](../results/plots/pq_peek.png)
 
-### Input order
+Both implementations have O(1) theoretical peek. Some Java timings were implausibly low (0.011 ns at 100,000), likely because the JVM simplified repeated reads from an unchanged queue. We preserve these measurements but do not use them to draw timing conclusions or fit curves.
 
-![Custom PQ order](../results/plots/pq_custom_order.png)
+### Effect of insertion order
 
-At n=5,000, custom queue ascending, random, and descending offer medians are 25.80, 4,293.44, and 7,550.44 ns. Descending input is about 293 times slower than ascending input. The corresponding Java medians are 175.00, 89.16, and 32.76 ns. The custom array appends in ascending order (apart from resizing), while descending input requires shifting every previous element. For a max-priority heap, descending input usually needs no upward movement, while ascending input causes repeated movement toward the root. The `pq_java_order.png` plot shows the contrasting behavior.
+![Custom PQ input order](../results/plots/pq_custom_order.png)
 
-## Curve fitting
+![Java PQ input order](../results/plots/pq_java_order.png)
 
-The analysis fits T(n)=a f(n)+b to the median observations using least squares with nonnegative slope and nonnegative predictions over the observed domain. Candidate functions are constant, log2(n), n, n log2(n), and n², selected according to theoretical expectations and the measured workload. The coefficient of determination is R² = 1 − SSE/SST, calculated on the original measurement scale. R² measures descriptive agreement, not proof of an asymptotic bound. The independent observations in these regressions are the medians at distinct sizes (four to seven points), not all individual timings.
+At 5,000 games:
 
-| Experiment | Model | R² |
+| Order | Custom (ns/offer) | Java (ns/offer) |
+|---|---:|---:|
+| Ascending | 25.80 | 175.00 |
+| Random | 4,293.44 | 89.16 |
+| Descending | 7,550.44 | 32.76 |
+
+Ascending priority is best for the sorted array because it appends without shifting. Descending is worst because every existing element shifts. Java's max-priority heap favors descending input instead. The custom queue was about 293 times slower on descending than ascending input.
+
+### Top-five recommendations: which queue is better for Archivist?
+
+![Top-five workload](../results/plots/pq_top_five.png)
+
+| Games | Custom | Java |
+|---:|---:|---:|
+| 100 | 0.065 ms | 0.037 ms |
+| 1,000 | 0.630 ms | 0.132 ms |
+| 10,000 | 86.882 ms | 1.199 ms |
+
+Archivist inserts every qualifying game but removes only five. Insertion is therefore the dominant operation, and Java's heap is the better choice at large scales. At 10,000 games it completed the workload about 72 times faster. Both queues were under 0.1 ms at 100 games. At 500 games, the custom queue took approximately 0.338 ms and Java’s queue 0.078 ms. These nearby measurements suggest the custom queue remains practical for the expanded 250-game catalog, although 250 was not directly measured in this workload. This benchmark excludes scoring and GUI overhead. The catalog expansion does not change the benchmark results because the experiments use synthetic datasets.
+
+## 5. Curve fitting
+
+We fit the median at each size to theoretical functions using least squares: constant, log n, n, n log n and n², selecting models appropriate to each measured workload. The fitted form is T(n) = a f(n) + b, with nonnegative growth and predictions over the measured range. R² measures how closely the curve follows the observations; values near 1 indicate a strong fit, not proof of complexity.
+
+| Experiment | Expected model | R² |
 |---|---|---:|
-| BST sorted height | n | 1.0000 |
-| BST random height | log n | 0.9794 |
-| BST sorted insertion, per offer | n | 0.9972 |
-| LinkedList search | n | 0.9995 |
+| BST sorted height | Linear | 1.0000 |
+| BST random height | Logarithmic | 0.9794 |
+| BST sorted insertion (per operation) | Linear | 0.9972 |
+| LinkedList search | Linear | 0.9995 |
 | LinkedList sorted range query | n log n | 0.9916 |
-| MyBST range query | n | 0.9708 |
-| TreeSet range query | n | 0.9244 |
-| Custom PQ random insertion, main | n | 0.9835 |
-| Custom PQ random insertion, order experiment | n | 0.9995 |
-| Custom PQ descending insertion | n | 0.9944 |
-| Custom PQ top five, total | n² | 0.9988 |
-| Java PQ top five, total | n | 0.9271 |
-| MyBST search | log n | 0.5617 |
-| TreeSet search | log n | 0.2695 |
-| MyBST removal | log n | 0.4717 |
-| TreeSet insertion | log n | 0.0000 |
-| Java PQ removal | log n | 0.0414 |
+| MyBST range query | Linear | 0.9708 |
+| Custom PQ random offer (main test) | Linear | 0.9835 |
+| Custom PQ descending offer | Linear | 0.9944 |
+| Custom PQ top five (total) | Quadratic | 0.9988 |
+| Java PQ top five (total) | Linear, expected random input | 0.9271 |
+| MyBST search | Logarithmic | 0.5617 |
+| TreeSet search | Logarithmic | 0.2695 |
+| MyBST removal | Logarithmic | 0.4717 |
+| TreeSet insertion | Logarithmic | 0.0000 |
+| Java PQ removal | Logarithmic | 0.0414 |
 
-![BST height fit](../results/plots/bst_height_fit.png)
+![BST height fits](../results/plots/bst_height_fit.png)
 
-Sorted BST height fits h=n−1 exactly. Strong linear fits for per-insertion cost in sorted BST and random/descending custom PQ experiments are consistent with quadratic total construction. LinkedList search is strongly linear. The custom PQ top-five quadratic fit is approximately T(n)=8.6264×10⁻⁷ n²−0.0086264 ms over the observed range. The Java top-five linear fit reflects expected random-input heap insertion cost, not its worst-case bound. The fitted intercepts are empirical terms and should not be extrapolated to zero or beyond measured sizes.
+![Search fits](../results/plots/bst_search_fit.png)
 
-Weak logarithmic fits for tree operations and Java removal indicate that these timing data do not cleanly resolve the expected growth; they do not invalidate the theoretical algorithms. Constant fits use the mean of medians, so R²=0 is expected for nonconstant observations. Full coefficients and results are in `results/curve_fits.csv`.
+![Custom PQ input-order fits](../results/plots/pq_custom_order_fit.png)
 
-## Limitations and improvements
+![Top-five fits](../results/plots/pq_top_five_fit.png)
 
-- Lightweight JVM microbenchmarks are susceptible to JIT compilation, garbage collection, CPU cache effects, and scheduling. Two warmups may not fully stabilize the runtime. No independent process forks or formal JMH controls were used.
-- Repeated peek on unchanged data produced implausibly small medians (Java: 0.011 ns at 100,000). The loop may have been optimized away or simplified. Peek is plotted but excluded from curve fitting and quantitative comparisons. Both algorithms still have theoretical O(1) peek. Future tests could use JMH and varying queue states.
-- TreeSet range search at n=10,000 includes a 90,944 ns trial, and LinkedList removal at that size includes a 27,295.7 ns trial. Medians and interquartile ranges mitigate the influence of such observations without deleting them. Their precise causes are unknown.
-- Dataset caps reduce direct large-scale comparisons. Sorted-tree tests are particularly limited by recursion and quadratic construction. No timings beyond the caps are claimed.
-- The distribution of ratings and preference scores is synthetic. Real catalogs may be clustered differently. Benchmarks isolate structures, not CSV I/O or the full GUI workflow.
-- Removal workloads shrink the structure. Results for small n are particularly sensitive to measurement overhead and changing sizes.
-- Memory consumption was not measured; space bounds are theoretical. The number of sizes and trials limits the strength of regression conclusions.
+The strongest fits show that sorted BST height is exactly n − 1, list search is linear, and custom PQ construction is quadratic. Linear growth in time **per insertion** means quadratic growth in **total construction**. The weak fits show that measured tree operation timings and Java PQ removal do not reliably distinguish logarithmic growth on these datasets. Constant fits have R² = 0 for nonconstant observations by construction. All coefficients and additional plots are available in `results/curve_fits.csv` and `results/plots/`.
 
-## Conclusion
+## 6. Limitations and conclusion
 
-The experiments support the central design trade-offs. The unbalanced BST provides ordered traversal and efficient range searching and usually avoids the sequential search cost of a list, but it is vulnerable to sorted input. The sorted array priority queue offers very cheap retrieval and removal while incurring quadratic expected construction under random order. Java's balanced tree and heap provide stronger scalability guarantees. For Archivist's modest catalog, both custom implementations are suitable educational choices, with the results clarifying when a production implementation should favor the standard library.
+Timing varies with JVM compilation, garbage collection, cache effects and system scheduling. We retain outliers and use medians rather than deleting unfavorable measurements. The datasets are synthetic, the number of sizes and trials is limited, and not every implementation was measured through 100,000. Memory consumption was not measured. These are lightweight benchmarks, not formal JMH experiments.
+
+The BST is useful for ordered backlog storage and filtering but can degenerate on sorted input. TreeSet provides more reliable scalability, and LinkedList is much slower for large membership-search workloads. The sorted array priority queue is effective for cheap removals, but Java's heap is better for Archivist's insertion-heavy recommendation workload. Both custom structures remain suitable for the small application and demonstrate the practical trade-offs between data structures.
+
+To reproduce the graphs and fits, run `python scripts/analyze.py` from the project root after installing numpy, pandas and matplotlib. Raw CSV files are preserved in `results/`.
