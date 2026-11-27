@@ -579,8 +579,20 @@ if (manager.isCompleted(game)) {
             });
         }
 
-        catalogCount.setText(
-                String.valueOf(catalog.size()));
+        int availableCount = 0;
+
+for (Game game : catalog.getAllGames()) {
+
+    if (!manager.containsGame(game) &&
+        !manager.isCompleted(game)) {
+
+        availableCount++;
+    }
+}
+
+catalogCount.setText(
+    String.valueOf(availableCount)
+);
     }
 
 private void addSelectedGame() {

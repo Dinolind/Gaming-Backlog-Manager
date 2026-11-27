@@ -18,8 +18,8 @@ public class ModelTest {
         GameCatalog catalog =
             new GameCatalog(Path.of("data", "games.csv"));
 
-        check(catalog.size() == 60,
-              "Catalog contains 60 games");
+        check(catalog.size() == 250,
+              "Catalog contains 250 games");
 
         Game eldenRing = catalog.getGameById(1);
         Game hades = catalog.getGameById(6);

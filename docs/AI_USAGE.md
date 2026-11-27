@@ -182,4 +182,22 @@ The student is responsible for reviewing the documentation against the final sou
 
 Neither required custom data structure was generated or modified during this stage.
 
+### Stage 12 — Final Refinements and Submission Preparation
+
+AI assistance was used to simplify and revise the design and performance documentation, incorporate additional experimental graphs, expand the illustrative game catalog from 60 to 250 entries, and update the documentation accordingly.
+
+All original game IDs and catalog entries were preserved to maintain compatibility with existing saved data. The additional game metadata was generated using illustrative estimates rather than independently verified statistics.
+
+AI assistance was also used to provide final verification procedures, compilation commands, and submission packaging instructions.
+
+### Overall AI Reflection
+
+Throughout this project, AI was primarily used as a development assistant for peripheral application code, graphical interface development, testing, benchmarking, debugging, data visualization, and documentation.
+
+The two required custom data structures—the unbalanced binary search tree and the sorted array priority queue—were implemented by the student. AI provided conceptual explanations, code review, and debugging guidance without generating their underlying implementations.
+
+The student made the major design decisions, implemented the required data structures, executed the application and experiments locally, and reviewed the resulting functionality and performance.
+
+AI assistance helped accelerate development while allowing the student to focus on understanding data structure behavior, theoretical complexity, experimental methodology, and practical implementation trade-offs.
+
 </WritingBlock>
