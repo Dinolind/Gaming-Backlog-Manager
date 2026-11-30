@@ -313,6 +313,37 @@ public final class Theme {
                 return arrow;
             }
         });
+
+        Object popup = box.getUI().getAccessibleChild(box, 0);
+
+if (popup instanceof JPopupMenu) {
+
+    JPopupMenu menu = (JPopupMenu) popup;
+
+    menu.setBorder(
+        BorderFactory.createEmptyBorder()
+    );
+
+    for (Component component : menu.getComponents()) {
+
+        if (component instanceof JScrollPane) {
+
+            JScrollPane scroll = (JScrollPane) component;
+
+            scroll.setBorder(
+                BorderFactory.createEmptyBorder()
+            );
+
+            scroll.setBackground(BACKGROUND);
+
+            styleScrollBar(scroll.getVerticalScrollBar());
+
+            scroll.setHorizontalScrollBarPolicy(
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+            );
+        }
+    }
+}
     }
 
     // Table cell rendering

@@ -993,13 +993,21 @@ private void addSelectedGame() {
                 SwingConstants.CENTER);
 
         preferredDifficulty = new JComboBox<>(
-                getDifficultyOptions());
+    getDifficultyOptions()
+);
 
-        preferredGenre = new JComboBox<>(
-                getGenreOptions());
+preferredGenre = new JComboBox<>(
+    getGenreOptions()
+);
 
-        Theme.styleComboBox(preferredDifficulty);
-        Theme.styleComboBox(preferredGenre);
+Theme.styleComboBox(preferredDifficulty);
+Theme.styleComboBox(preferredGenre);
+
+preferredDifficulty.setMaximumRowCount(
+    preferredDifficulty.getItemCount()
+);
+
+preferredGenre.setMaximumRowCount(8);
 
         form.add(
                 preferenceField(
