@@ -196,6 +196,12 @@ We fit the median at each size to theoretical functions using least squares: con
 
 ![Search fits](../results/plots/bst_search_fit.png)
 
+### Supplementary comparison: MyBST vs TreeSet
+
+The original three-way BST search graph makes the MyBST and TreeSet lines difficult to distinguish because their performance is very similar relative to LinkedList. This supplementary graph isolates the two tree-based structures.
+
+![Supplementary BST search comparison](../results/plots/bst_search_trees.png)
+
 ![Custom PQ input-order fits](../results/plots/pq_custom_order_fit.png)
 
 ![Top-five fits](../results/plots/pq_top_five_fit.png)
