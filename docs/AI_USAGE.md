@@ -200,4 +200,8 @@ The student made the major design decisions, implemented the required data struc
 
 AI assistance helped accelerate development while allowing the student to focus on understanding data structure behavior, theoretical complexity, experimental methodology, and practical implementation trade-offs.
 
+### Post-submission benchmark revision
+
+After professor feedback, AI assisted with expanding the experimental size grids to 20 sizes per series, extending main benchmarks to 100,000 for all implementations, and updating the analysis script to validate coverage and compare candidate complexity functions. The student ran the revised Java benchmarks locally. AI regenerated the graphs, curve fits, and performance documentation from the supplied 3,000 measured rows. Original measurements were not altered. No custom data structure implementation was modified.
+
 </WritingBlock>

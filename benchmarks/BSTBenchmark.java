@@ -17,24 +17,51 @@ import java.nio.file.Path;
 
 public class BSTBenchmark {
 
-    private static final int[] SIZES = {
-        100,
-        500,
-        1000,
-        5000,
-        10000,
-        50000,
-        100000
-    };
+private static final int[] SIZES = {
+    100,
+    150,
+    200,
+    300,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    5000,
+    7500,
+    10000,
+    15000,
+    20000,
+    30000,
+    40000,
+    50000,
+    75000,
+    100000
+};
 
-    private static final int[] ORDER_SIZES = {
-        100,
-        250,
-        500,
-        1000,
-        2000
-    };
-
+private static final int[] ORDER_SIZES = {
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000
+};
     private static final int TRIALS = 5;
     private static final int WARMUPS = 2;
 
@@ -42,7 +69,7 @@ public class BSTBenchmark {
     private static final int REMOVE_COUNT = 1000;
     private static final int RANGE_COUNT = 100;
 
-    private static final int LIST_LIMIT = 10000;
+private static final int LIST_LIMIT = 100000;
 
     private static final int SEED = 42;
 

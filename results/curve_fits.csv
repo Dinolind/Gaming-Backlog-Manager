@@ -1,31 +1,31 @@
 graph,implementation,operation,input_order,model,a,b,r_squared,points,unit
-bst_insert,LinkedList,insert,random,n,0.9547946871310514,-8.43236127508643,0.9858396674633623,5,Median ns per operation
-bst_insert,MyBST,insert,random,log n,33.626413638555995,-46.749213169446485,0.48336179922187694,7,Median ns per operation
-bst_insert,TreeSet,insert,random,log n,0.0,464.49757142857146,0.0,7,Median ns per operation
-bst_search,LinkedList,search,random,n,1.2509550795524829,62.709135885762514,0.9994881581394123,5,Median ns per operation
-bst_search,MyBST,search,random,log n,22.33089809120408,-27.06141247293741,0.5616641773514675,7,Median ns per operation
-bst_search,TreeSet,search,random,log n,11.733316842852686,106.25597771426916,0.2695334517880029,7,Median ns per operation
-bst_remove,LinkedList,remove,random,n,0.7831768436458248,-78.31768436458249,0.9930131879550181,5,Median ns per operation
-bst_remove,MyBST,remove,random,log n,37.82198286514323,-78.0890922843333,0.4717258319612003,7,Median ns per operation
-bst_remove,TreeSet,remove,random,log n,0.0,500.04285714285714,0.0,7,Median ns per operation
-bst_range_search,LinkedList,range_search,random,n log n,1.0208179459230122,8209.075183125713,0.9915757322813552,5,Median ns per operation
-bst_range_search,MyBST,range_search,random,n,2.7550799292623447,-275.50799292623446,0.9708406924177126,7,Median ns per operation
-bst_range_search,TreeSet,range_search,random,n,3.3364205777649665,-333.64205777649664,0.9244235055724788,7,Median ns per operation
-bst_input_order,MyBST,input_order_insert,random,log n,0.0,206.39000000000001,0.0,5,Median ns per operation
-bst_input_order,MyBST,input_order_insert,sorted,n,1.783252332485156,146.55570398642905,0.9972101719127795,5,Median ns per operation
-bst_input_order,TreeSet,input_order_insert,random,log n,0.0,177.55,0.0,5,Median ns per operation
-bst_input_order,TreeSet,input_order_insert,sorted,log n,0.0,160.20000000000002,0.0,5,Median ns per operation
-bst_height,MyBST,height,random,log n,2.7089807288882213,-6.513717445490949,0.9793918352878975,5,Median tree height (edges)
-bst_height,MyBST,height,sorted,n,0.9999999999999997,-1.0000000000002012,1.0,5,Median tree height (edges)
-pq_offer,MyPriorityQueue,offer,random,n,1.006159126758273,-100.6159126758273,0.9835167353304006,5,Median ns per operation
-pq_offer,PriorityQueue,offer,random,constant,0.0,151.24142857142857,0.0,7,Median ns per operation
-pq_poll,MyPriorityQueue,poll,random,constant,0.0,105.63,0.0,5,Median ns per operation
-pq_poll,PriorityQueue,poll,random,log n,10.426316357176784,366.2526635730298,0.041364187960600596,7,Median ns per operation
-pq_top_five,MyPriorityQueue,top_five,random,n^2,8.626415479724508e-07,-0.008626415479724509,0.9988084401523489,5,Median ms per complete workload
-pq_top_five,PriorityQueue,top_five,random,n,0.0001143527234553137,-0.01143527234553137,0.9271379016692171,7,Median ms per complete workload
-pq_custom_order,MyPriorityQueue,input_order_offer,ascending,constant,0.0,69.85,0.0,4,Median ns per operation
-pq_custom_order,MyPriorityQueue,input_order_offer,descending,n,1.4993899804814572,4.36653220559598,0.9943849366208823,4,Median ns per operation
-pq_custom_order,MyPriorityQueue,input_order_offer,random,n,0.8415233571893298,82.19646063760601,0.9994686806756446,4,Median ns per operation
-pq_java_order,PriorityQueue,input_order_offer,ascending,log n,0.0,207.65,0.0,4,Median ns per operation
-pq_java_order,PriorityQueue,input_order_offer,descending,constant,0.0,82.94,0.0,4,Median ns per operation
-pq_java_order,PriorityQueue,input_order_offer,random,constant,0.0,130.86499999999998,0.0,4,Median ns per operation
+bst_insert,LinkedList,insert,random,n,0.9586193131466231,-95.86193131466231,0.9966687032087499,20,Median ns per operation
+bst_insert,MyBST,insert,random,log n,13.384377720284267,104.26593966696156,0.2625617251342828,20,Median ns per operation
+bst_insert,TreeSet,insert,random,log n,0.0,315.13124999999997,0.0,20,Median ns per operation
+bst_search,LinkedList,search,random,n,1.6319114363938525,-163.19114363938525,0.9784831869566001,20,Median ns per operation
+bst_search,MyBST,search,random,log n,13.255153559613568,28.89758795542845,0.3963005017208199,20,Median ns per operation
+bst_search,TreeSet,search,random,log n,16.717397587607376,7.220412544081316,0.36450841487321417,20,Median ns per operation
+bst_remove,LinkedList,remove,random,n,1.157158568709157,-115.7158568709157,0.9601785152384262,20,Median ns per operation
+bst_remove,MyBST,remove,random,log n,26.860573099388187,-18.609662109767115,0.4634040057614951,20,Median ns per operation
+bst_remove,TreeSet,remove,random,log n,0.0,269.2166666666667,0.0,20,Median ns per operation
+bst_range_search,LinkedList,range_search,random,n log n,1.164496742202759,-773.6748888656301,0.9948294372048067,20,Median ns per operation
+bst_range_search,MyBST,range_search,random,n,1.876516808938882,-187.6516808938882,0.9618623446074431,20,Median ns per operation
+bst_range_search,TreeSet,range_search,random,n,1.9709541512728481,-197.0954151272848,0.9449346638720083,20,Median ns per operation
+bst_input_order,MyBST,input_order_insert,random,log n,5.3958806389526455,138.5729601996016,0.03536162412124655,20,Median ns per operation
+bst_input_order,MyBST,input_order_insert,sorted,n,1.658485657833828,220.80293429376704,0.9060005848228182,20,Median ns per operation
+bst_input_order,TreeSet,input_order_insert,random,log n,0.0,172.11043040937392,0.0,20,Median ns per operation
+bst_input_order,TreeSet,input_order_insert,sorted,log n,0.0,143.02878062511965,0.0,20,Median ns per operation
+bst_height,MyBST,height,random,log n,2.7008027733735154,-6.141643617437494,0.948144534684017,20,Median tree height (edges)
+bst_height,MyBST,height,sorted,n,0.9999999999999996,-0.9999999999998994,1.0,20,Median tree height (edges)
+pq_offer,MyPriorityQueue,offer,random,n,2.0258327101330798,-202.58327101330798,0.895724996074571,20,Median ns per operation
+pq_offer,PriorityQueue,offer,random,constant,0.0,89.27235,0.0,20,Median ns per operation
+pq_poll,MyPriorityQueue,poll,random,constant,0.0,15.47971666666667,0.0,20,Median ns per operation
+pq_poll,PriorityQueue,poll,random,log n,40.72466212966136,-54.62375716392098,0.3404014035896017,20,Median ns per operation
+pq_top_five,MyPriorityQueue,top_five,random,n^2,1.6925306103005459e-06,-0.01692530610300546,0.9372149917512815,20,Median ms per complete workload
+pq_top_five,PriorityQueue,top_five,random,n,0.00011745160838359349,-0.011745160838359348,0.8407884306012303,20,Median ms per complete workload
+pq_custom_order,MyPriorityQueue,input_order_offer,ascending,constant,0.0,39.178203865578865,0.0,20,Median ns per operation
+pq_custom_order,MyPriorityQueue,input_order_offer,descending,n,1.4516700657941266,-145.16700657941266,0.9273138450306235,20,Median ns per operation
+pq_custom_order,MyPriorityQueue,input_order_offer,random,n,0.7326804947924304,-73.26804947924303,0.9478738089897989,20,Median ns per operation
+pq_java_order,PriorityQueue,input_order_offer,ascending,log n,0.0,180.6842069042069,0.0,20,Median ns per operation
+pq_java_order,PriorityQueue,input_order_offer,descending,constant,0.0,43.91086562049062,0.0,20,Median ns per operation
+pq_java_order,PriorityQueue,input_order_offer,random,constant,0.0,78.49200978188478,0.0,20,Median ns per operation

@@ -69,7 +69,7 @@ python -m pip install numpy pandas matplotlib
 python scripts/analyze.py
 ```
 
-Expected output: 480 BST measurements and 360 PQ measurements (excluding headers), 12 primary plots, 11 fit plots, performance_summary.csv, and curve_fits.csv. Actual timings will vary by machine and run; fixed seeds reproduce workloads, not timings. See results/environment.txt for the recorded local benchmark environment.
+Expected output: 1,600 BST measurements and 1,400 PQ measurements (excluding headers), 12 primary plots, 11 fit plots, performance_summary.csv, curve_fits.csv, and candidate_fits.csv. Actual timings will vary by machine and run; fixed seeds reproduce workloads, not timings. See results/environment.txt for the recorded local benchmark environment.
 
 ## Project organization
 

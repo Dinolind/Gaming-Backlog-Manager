@@ -17,27 +17,56 @@ import java.nio.file.Path;
 
 public class PQBenchmark {
 
-    private static final int[] SIZES = {
-        100,
-        500,
-        1000,
-        5000,
-        10000,
-        50000,
-        100000
-    };
+private static final int[] SIZES = {
+    100,
+    150,
+    200,
+    300,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    5000,
+    7500,
+    10000,
+    15000,
+    20000,
+    30000,
+    40000,
+    50000,
+    75000,
+    100000
+};
 
-    private static final int[] ORDER_SIZES = {
-        100,
-        500,
-        1000,
-        5000
-    };
+private static final int[] ORDER_SIZES = {
+    100,
+    250,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    1750,
+    2000,
+    2250,
+    2500,
+    2750,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    6500,
+    8000,
+    10000
+};
 
     private static final int TRIALS = 5;
     private static final int WARMUPS = 2;
 
-    private static final int CUSTOM_LIMIT = 10000;
+private static final int CUSTOM_LIMIT = 100000;
     private static final int PEEK_COUNT = 100000;
     private static final int TOP_COUNT = 5;
 
