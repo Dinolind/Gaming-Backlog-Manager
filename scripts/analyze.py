@@ -125,6 +125,17 @@ def draw(df, name, title, group, ylabel='Median ns per operation', scale=1, note
 
 for op,title in [('insert','BST insertion'),('search','BST searching'),('remove','BST removal'),('range_search','BST rating range search')]:
     draw(summary[(summary.benchmark=='bst') & (summary.operation==op)],f'bst_{op}',title,['implementation'])
+
+draw(
+    summary[
+        (summary.benchmark == 'bst') &
+        (summary.operation == 'search') &
+        (summary.implementation.isin(['MyBST', 'TreeSet']))
+    ],
+    'bst_search_trees',
+    'BST searching — MyBST vs TreeSet',
+    ['implementation']
+)
 draw(summary[summary.operation=='input_order_insert'],'bst_input_order','BST insertion by input order',['implementation','input_order'])
 h = data[(data.operation=='input_order_insert') & (data.implementation=='MyBST')].groupby(keys).height.agg(median='median',q1=lambda x:x.quantile(.25),q3=lambda x:x.quantile(.75)).reset_index()
 h['operation']='height'
@@ -136,4 +147,4 @@ for impl,name in [('MyPriorityQueue','custom'),('PriorityQueue','java')]:
 pd.DataFrame(fits).to_csv(RESULTS/'curve_fits.csv',index=False)
 pd.DataFrame(candidate_fits).to_csv(RESULTS/'candidate_fits.csv',index=False)
 assert len(data)==3000 and all(f['points']==20 for f in fits)
-print(f'Validated {len(data)} measurements; generated 12 primary plots and 11 fit plots.')
+print(f'Validated {len(data)} measurements; generated 13 primary plots and 12 fit plots.')

@@ -59,6 +59,16 @@ bst_range_search,TreeSet,range_search,random,n,1.9709541512728481,-197.095415127
 bst_range_search,TreeSet,range_search,random,log n,7773.5900954581175,-51646.61467248091,0.3624451672863369,20,Median ns per operation,False
 bst_range_search,TreeSet,range_search,random,n^2,2.359094286120807e-05,5891.712590747523,0.9799795688821336,20,Median ns per operation,False
 bst_range_search,TreeSet,range_search,random,n log n,0.12300780177231294,-81.72461451955635,0.9625950438306617,20,Median ns per operation,False
+bst_search_trees,MyBST,search,random,constant,0.0,185.625,0.0,20,Median ns per operation,False
+bst_search_trees,MyBST,search,random,n,0.002031060785330561,148.8627997855168,0.7336605444816993,20,Median ns per operation,False
+bst_search_trees,MyBST,search,random,log n,13.255153559613568,28.89758795542845,0.3963005017208199,20,Median ns per operation,True
+bst_search_trees,MyBST,search,random,n^2,2.077180956324215e-08,163.34881809390197,0.6103478296154635,20,Median ns per operation,False
+bst_search_trees,MyBST,search,random,n log n,0.0001232993435675124,151.1122625869906,0.7273059899448526,20,Median ns per operation,False
+bst_search_trees,TreeSet,search,random,constant,0.0,204.885,0.0,20,Median ns per operation,False
+bst_search_trees,TreeSet,search,random,n,0.002757326244312756,154.97739497793904,0.7818811644012302,20,Median ns per operation,False
+bst_search_trees,TreeSet,search,random,log n,16.717397587607376,7.220412544081316,0.36450841487321417,20,Median ns per operation,True
+bst_search_trees,TreeSet,search,random,n^2,2.983013006885744e-08,172.89446004856816,0.7278705610291251,20,Median ns per operation,False
+bst_search_trees,TreeSet,search,random,n log n,0.00016847128370703378,157.72817817126256,0.785167882097987,20,Median ns per operation,False
 bst_input_order,MyBST,input_order_insert,random,constant,0.0,190.90072885082753,0.0,20,Median ns per operation,False
 bst_input_order,MyBST,input_order_insert,random,n,0.022854841222950638,166.90314556672928,0.16151348300689905,20,Median ns per operation,False
 bst_input_order,MyBST,input_order_insert,random,log n,5.3958806389526455,138.5729601996016,0.03536162412124655,20,Median ns per operation,True
