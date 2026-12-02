@@ -196,9 +196,17 @@ We fit the median at each size to theoretical functions using least squares: con
 
 ![Search fits](../results/plots/bst_search_fit.png)
 
-### Supplementary comparison: MyBST vs TreeSet
+#### Supplementary logarithmic curve fit
 
-The original three-way BST search graph makes the MyBST and TreeSet lines difficult to distinguish because their performance is very similar relative to LinkedList. This supplementary graph isolates the two tree-based structures.
+![BST searching curve fit](../results/plots/bst_search_trees_fit.png)
+
+MyBST and TreeSet are shown separately from LinkedList
+to make their logarithmic curve fits easier to distinguish.
+
+The logarithmic fits produced R² values of 0.3963 for
+MyBST and 0.3645 for TreeSet. These relatively weak fits
+demonstrate the difficulty of distinguishing logarithmic
+growth from experimental timing variability.
 
 ![Supplementary BST search comparison](../results/plots/bst_search_trees.png)
 
