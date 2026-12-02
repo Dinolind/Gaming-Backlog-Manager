@@ -208,8 +208,6 @@ MyBST and 0.3645 for TreeSet. These relatively weak fits
 demonstrate the difficulty of distinguishing logarithmic
 growth from experimental timing variability.
 
-![Supplementary BST search comparison](../results/plots/bst_search_trees.png)
-
 ![Custom PQ input-order fits](../results/plots/pq_custom_order_fit.png)
 
 ![Top-five fits](../results/plots/pq_top_five_fit.png)
