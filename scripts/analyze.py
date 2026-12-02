@@ -125,17 +125,6 @@ def draw(df, name, title, group, ylabel='Median ns per operation', scale=1, note
 
 for op,title in [('insert','BST insertion'),('search','BST searching'),('remove','BST removal'),('range_search','BST rating range search')]:
     draw(summary[(summary.benchmark=='bst') & (summary.operation==op)],f'bst_{op}',title,['implementation'])
-
-draw(
-    summary[
-        (summary.benchmark == 'bst') &
-        (summary.operation == 'search') &
-        (summary.implementation.isin(['MyBST', 'TreeSet']))
-    ],
-    'bst_search_trees',
-    'BST searching — MyBST vs TreeSet',
-    ['implementation']
-)
 draw(summary[summary.operation=='input_order_insert'],'bst_input_order','BST insertion by input order',['implementation','input_order'])
 h = data[(data.operation=='input_order_insert') & (data.implementation=='MyBST')].groupby(keys).height.agg(median='median',q1=lambda x:x.quantile(.25),q3=lambda x:x.quantile(.75)).reset_index()
 h['operation']='height'
@@ -144,7 +133,30 @@ for op,title in [('offer','Priority queue insertion'),('poll','Priority queue re
     draw(summary[(summary.benchmark=='pq') & (summary.operation==op)],f'pq_{op}',title,['implementation'],ylabel='Median ms per complete workload' if op=='top_five' else 'Median ns per operation',scale=1e6 if op=='top_five' else 1,note='Repeated peek may be optimized away; log y-axis; no curve fit.' if op=='peek' else '')
 for impl,name in [('MyPriorityQueue','custom'),('PriorityQueue','java')]:
     draw(summary[(summary.operation=='input_order_offer') & (summary.implementation==impl)],f'pq_{name}_order',f'{impl} insertion by input order',['input_order'])
+
+# Supplementary view of the existing BST search fits (no duplicate regressions).
+fig, ax = plt.subplots(figsize=(8.4, 5.2))
+for impl, style, marker in [('MyBST', '-', 'o'), ('TreeSet', '--', 's')]:
+    g = summary[(summary.benchmark == 'bst') & (summary.operation == 'search') & (summary.implementation == impl)].sort_values('size')
+    n = g['size'].to_numpy(float)
+    y = g['median'].to_numpy(float)
+    fit = next(f for f in fits if f['graph'] == 'bst_search' and f['implementation'] == impl)
+    dense = np.geomspace(n.min(), n.max(), 150)
+    ax.scatter(n, y, color=colors[impl], marker=marker, s=28, alpha=.8)
+    ax.plot(dense, fit['a'] * functions[fit['model']](dense) + fit['b'], color=colors[impl], linestyle=style, label=f"{impl}: log n, R²={fit['r_squared']:.3f}")
+ax.set_xscale('log')
+ax.set_xlabel('Initial dataset size (games)')
+ax.set_ylabel('Median ns per search')
+ax.set_title('BST searching — MyBST vs TreeSet: theoretical fits', loc='left', fontweight='bold', fontsize=12)
+ax.grid(True, alpha=.2)
+ax.spines[['top', 'right']].set_visible(False)
+ax.legend(frameon=False)
+fig.text(.1, .025, 'Points: measured medians; lines: existing logarithmic fits. LinkedList omitted for clarity.', fontsize=8, color='#555555')
+fig.tight_layout(rect=[0, .07, 1, 1])
+fig.savefig(PLOTS / 'bst_search_trees_fit.png', dpi=200)
+plt.close(fig)
+
 pd.DataFrame(fits).to_csv(RESULTS/'curve_fits.csv',index=False)
 pd.DataFrame(candidate_fits).to_csv(RESULTS/'candidate_fits.csv',index=False)
 assert len(data)==3000 and all(f['points']==20 for f in fits)
-print(f'Validated {len(data)} measurements; generated 13 primary plots and 12 fit plots.')
+print(f'Validated {len(data)} measurements; generated 12 primary plots and 12 fit plots.')

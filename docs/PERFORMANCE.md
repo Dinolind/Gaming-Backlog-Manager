@@ -48,6 +48,8 @@ Here k is the number of matching games. Random BST bounds assume random insertio
 
 ![BST insertion](../results/plots/bst_insert.png)
 
+![Theoretical curve fit: bst insert](../results/plots/bst_insert_fit.png)
+
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
 | 10,000 | 268.01 | 209.10 | 8,787.38 |
@@ -58,6 +60,12 @@ The linked list checks for duplicates by scanning before appending; the trees av
 ### Search
 
 ![BST search](../results/plots/bst_search.png)
+
+![Theoretical curve fit: bst search](../results/plots/bst_search_fit.png)
+
+![Supplementary logarithmic fits: MyBST and TreeSet](../results/plots/bst_search_trees_fit.png)
+
+The supplementary graph isolates the two tree implementations so their measured medians and logarithmic fits are visible without the much larger LinkedList timings. The R² values are 0.3963 for MyBST and 0.3645 for TreeSet; these are the same fits as in the three-way graph.
 
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
@@ -70,6 +78,8 @@ Tree-based lookup scales much better than list scanning. The observed tree timin
 
 ![BST removal](../results/plots/bst_remove.png)
 
+![Theoretical curve fit: bst remove](../results/plots/bst_remove_fit.png)
+
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
 | 10,000 | 273.80 | 181.10 | 7,927.30 |
@@ -80,6 +90,8 @@ The benchmark removes up to 1,000 entries from a shrinking structure; the trees 
 ### Rating range search
 
 ![BST rating range search](../results/plots/bst_range_search.png)
+
+![Theoretical curve fit: bst range search](../results/plots/bst_range_search_fit.png)
 
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
@@ -92,7 +104,11 @@ The trees skip irrelevant keys; the list scans and sorts matching games. Output 
 
 ![BST input order](../results/plots/bst_input_order.png)
 
+![Theoretical curve fit: bst input order](../results/plots/bst_input_order_fit.png)
+
 ![BST height](../results/plots/bst_height.png)
+
+![Theoretical curve fit: bst height](../results/plots/bst_height_fit.png)
 
 At 2,000 games, sorted insertion took 15.0 times as long as random insertion for MyBST. Random insertion produced a median height of 24, compared with 1999 for sorted input. TreeSet did not show the same penalty because it balances itself. This motivates shuffling saved backlog entries before rebuilding the BST.
 
@@ -111,11 +127,15 @@ We compared our sorted array with Java's binary heap. We timed building the queu
 
 ![PQ insertion](../results/plots/pq_offer.png)
 
+![Theoretical curve fit: pq offer](../results/plots/pq_offer_fit.png)
+
 At 100,000 games, our queue took 266,699.27 ns per offer compared with 144.75 ns for Java (1,843 times as long). Array shifts dominate the custom queue; a heap usually moves only a few elements for random input.
 
 ### Removal
 
 ![PQ removal](../results/plots/pq_poll.png)
+
+![Theoretical curve fit: pq poll](../results/plots/pq_poll_fit.png)
 
 At 100,000 games, our queue took 4.07 ns per poll compared with 1,163.35 ns for Java. Removing the last occupied element is inexpensive; timings average the cost of draining the entire queue. Very small timings may be influenced by JVM optimization and timer/loop effects.
 
@@ -129,7 +149,11 @@ Both implementations have O(1) theoretical peek. At 100,000 games median timings
 
 ![Custom PQ input order](../results/plots/pq_custom_order.png)
 
+![Theoretical curve fit: pq custom order](../results/plots/pq_custom_order_fit.png)
+
 ![Java PQ input order](../results/plots/pq_java_order.png)
+
+![Theoretical curve fit: pq java order](../results/plots/pq_java_order_fit.png)
 
 At 5,000 games:
 
@@ -145,6 +169,8 @@ Ascending priority is best for the sorted array because it appends without shift
 
 ![Top-five workload](../results/plots/pq_top_five.png)
 
+![Theoretical curve fit: pq top five](../results/plots/pq_top_five_fit.png)
+
 | Games | Custom (ms) | Java (ms) |
 |---:|---:|---:|
 | 100 | 0.046 | 0.015 |
@@ -156,6 +182,8 @@ Ascending priority is best for the sorted array because it appends without shift
 Archivist inserts every qualifying game but removes only five, so Java’s heap is better suited to the insertion-heavy workload at scale. At 100,000 games the custom queue took 19.56 seconds versus 16.50 milliseconds for Java. At 100 and 500 games both queues completed the workload in under 1 ms. This suggests the custom queue remains practical for the 250-game catalog, although 250 was not directly measured in this workload. Scoring and GUI overhead are excluded.
 
 ## 5. Curve fitting
+
+All theoretical fit graphs are shown alongside their corresponding performance graphs in Sections 3 and 4. Peek is excluded for the measurement limitations explained above. The supplementary BST search graph reuses the existing fits, rather than adding new regression records.
 
 We fit the median at each size to theoretical functions using least squares: constant, log n, n, n log n and n², selecting models appropriate to each measured workload. The fitted form is T(n) = a f(n) + b, with nonnegative growth and predictions over the measured range. R² measures how closely the curve follows the observations; values near 1 indicate a strong fit, not proof of complexity.
 
@@ -191,26 +219,6 @@ We fit the median at each size to theoretical functions using least squares: con
 | PriorityQueue — input order offer (ascending) | log n | 0.0000 | 0.0000 |
 | PriorityQueue — input order offer (descending) | constant | 0.0000 | 0.0000 |
 | PriorityQueue — input order offer (random) | constant | 0.0000 | 0.0000 |
-
-![BST height fits](../results/plots/bst_height_fit.png)
-
-![Search fits](../results/plots/bst_search_fit.png)
-
-#### Supplementary logarithmic curve fit
-
-![BST searching curve fit](../results/plots/bst_search_trees_fit.png)
-
-MyBST and TreeSet are shown separately from LinkedList
-to make their logarithmic curve fits easier to distinguish.
-
-The logarithmic fits produced R² values of 0.3963 for
-MyBST and 0.3645 for TreeSet. These relatively weak fits
-demonstrate the difficulty of distinguishing logarithmic
-growth from experimental timing variability.
-
-![Custom PQ input-order fits](../results/plots/pq_custom_order_fit.png)
-
-![Top-five fits](../results/plots/pq_top_five_fit.png)
 
 The additional sizes improve coverage, not necessarily R². Sorted BST height remains exactly n − 1, and the random-height logarithmic fit remains strong. LinkedList search still fits linear growth well. Custom PQ top-five construction still fits quadratic growth reasonably well, but the wider range reveals deviations. Linear growth **per insertion** corresponds to quadratic total construction. Several tree timing fits remain weak; more points do not eliminate JVM or hardware effects.
 

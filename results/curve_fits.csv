@@ -11,8 +11,6 @@ bst_remove,TreeSet,remove,random,log n,0.0,269.2166666666667,0.0,20,Median ns pe
 bst_range_search,LinkedList,range_search,random,n log n,1.164496742202759,-773.6748888656301,0.9948294372048067,20,Median ns per operation
 bst_range_search,MyBST,range_search,random,n,1.876516808938882,-187.6516808938882,0.9618623446074431,20,Median ns per operation
 bst_range_search,TreeSet,range_search,random,n,1.9709541512728481,-197.0954151272848,0.9449346638720083,20,Median ns per operation
-bst_search_trees,MyBST,search,random,log n,13.255153559613568,28.89758795542845,0.3963005017208199,20,Median ns per operation
-bst_search_trees,TreeSet,search,random,log n,16.717397587607376,7.220412544081316,0.36450841487321417,20,Median ns per operation
 bst_input_order,MyBST,input_order_insert,random,log n,5.3958806389526455,138.5729601996016,0.03536162412124655,20,Median ns per operation
 bst_input_order,MyBST,input_order_insert,sorted,n,1.658485657833828,220.80293429376704,0.9060005848228182,20,Median ns per operation
 bst_input_order,TreeSet,input_order_insert,random,log n,0.0,172.11043040937392,0.0,20,Median ns per operation
