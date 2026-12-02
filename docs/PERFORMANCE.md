@@ -35,24 +35,13 @@ Random input is our main workload because users need not add games in rating ord
 
 We compared MyBST, TreeSet and LinkedList. The benchmark builds each structure, runs 1,000 lookups (half successful), executes 100 rating-range queries and removes up to 1,000 games.
 
-| Operation | MyBST expected / worst | TreeSet | LinkedList |
-|---|---|---|---|
-| Insert | O(log n) / O(n) | O(log n) | O(n), with duplicate check |
-| Search | O(log n) / O(n) | O(log n) | O(n) |
-| Remove | O(log n) / O(n) | O(log n) | O(n) |
-| Range search | O(log n + k) / O(n) | O(log n + k) | O(n + k log k) |
-
-Here k is the number of matching games. Random BST bounds assume random insertion. Range searches return roughly a fixed fraction of the dataset in these tests, so output size grows with n.
-
 ### Insertion
+
+**Theoretical complexity:** MyBST O(log n) expected, O(n) worst case; TreeSet O(log n); LinkedList O(n) with duplicate checking.
 
 **Figure 1. BST insertion — measured results**
 
 ![BST insertion — measured results](../results/plots/bst_insert.png)
-
-**Figure 2. BST insertion — theoretical curve fit**
-
-![BST insertion — theoretical curve fit](../results/plots/bst_insert_fit.png)
 
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
@@ -63,19 +52,11 @@ The linked list checks for duplicates by scanning before appending; the trees av
 
 ### Search
 
-**Figure 3. BST searching — measured results**
+**Theoretical complexity:** MyBST O(log n) expected, O(n) worst case; TreeSet O(log n); LinkedList O(n).
+
+**Figure 2. BST searching — measured results**
 
 ![BST searching — measured results](../results/plots/bst_search.png)
-
-**Figure 4. BST searching — theoretical curve fit**
-
-![BST searching — theoretical curve fit](../results/plots/bst_search_fit.png)
-
-**Figure 5. Supplementary logarithmic curve fit — MyBST vs TreeSet**
-
-![Supplementary logarithmic curve fit — MyBST vs TreeSet](../results/plots/bst_search_trees_fit.png)
-
-The supplementary graph isolates the two tree implementations so their measured medians and logarithmic fits are visible without the much larger LinkedList timings. The R² values are 0.3963 for MyBST and 0.3645 for TreeSet; these are the same fits as in the three-way graph.
 
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
@@ -86,13 +67,11 @@ Tree-based lookup scales much better than list scanning. The observed tree timin
 
 ### Removal
 
-**Figure 6. BST removal — measured results**
+**Theoretical complexity:** MyBST O(log n) expected, O(n) worst case; TreeSet O(log n); LinkedList O(n).
+
+**Figure 3. BST removal — measured results**
 
 ![BST removal — measured results](../results/plots/bst_remove.png)
-
-**Figure 7. BST removal — theoretical curve fit**
-
-![BST removal — theoretical curve fit](../results/plots/bst_remove_fit.png)
 
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
@@ -103,13 +82,11 @@ The benchmark removes up to 1,000 entries from a shrinking structure; the trees 
 
 ### Rating range search
 
-**Figure 8. BST rating range search — measured results**
+**Theoretical complexity:** MyBST O(log n + k) expected, O(n) worst case; TreeSet O(log n + k); LinkedList O(n + k log k), where k is the number of matches. Random BST bounds assume random insertion. In this workload k grows roughly proportionally to n.
+
+**Figure 4. BST rating range search — measured results**
 
 ![BST rating range search — measured results](../results/plots/bst_range_search.png)
-
-**Figure 9. BST rating range search — theoretical curve fit**
-
-![BST rating range search — theoretical curve fit](../results/plots/bst_range_search_fit.png)
 
 | Games | MyBST (ns/op) | TreeSet (ns/op) | LinkedList (ns/op) |
 |---:|---:|---:|---:|
@@ -120,21 +97,17 @@ The trees skip irrelevant keys; the list scans and sorts matching games. Output 
 
 ### Effect of insertion order
 
-**Figure 10. BST input-order sensitivity — measured results**
+**Theoretical complexity:** MyBST O(log n) expected per insertion for random input and O(n) on sorted input; TreeSet O(log n) regardless of order.
+
+**Figure 5. BST input-order sensitivity — measured results**
 
 ![BST input-order sensitivity — measured results](../results/plots/bst_input_order.png)
 
-**Figure 11. BST input-order sensitivity — theoretical curve fit**
+**Theoretical complexity:** Expected height O(log n) for random insertion; n − 1 for sorted insertion.
 
-![BST input-order sensitivity — theoretical curve fit](../results/plots/bst_input_order_fit.png)
-
-**Figure 12. BST height — measured results**
+**Figure 6. BST height — measured results**
 
 ![BST height — measured results](../results/plots/bst_height.png)
-
-**Figure 13. BST height — theoretical curve fit**
-
-![BST height — theoretical curve fit](../results/plots/bst_height_fit.png)
 
 At 2,000 games, sorted insertion took 15.0 times as long as random insertion for MyBST. Random insertion produced a median height of 24, compared with 1999 for sorted input. TreeSet did not show the same penalty because it balances itself. This motivates shuffling saved backlog entries before rebuilding the BST.
 
@@ -142,40 +115,31 @@ At 2,000 games, sorted insertion took 15.0 times as long as random insertion for
 
 We compared our sorted array with Java's binary heap. We timed building the queue, draining it, repeated peek, and building a fresh queue to retrieve five recommendations. Games were pre-scored.
 
-| Operation | Sorted array | Java heap |
-|---|---|---|
-| Offer | O(n) worst case | O(log n) amortized upper bound |
-| Poll | O(1) | O(log n) worst case |
-| Peek | O(1) | O(1) |
-| Build and poll five | O(n²) worst case | O(n log n) upper bound |
-
 ### Insertion
 
-**Figure 14. Priority queue insertion — measured results**
+**Theoretical complexity:** Sorted array O(n) worst case; Java heap O(log n) amortized upper bound, with expected constant heap-adjustment work for random input.
+
+**Figure 7. Priority queue insertion — measured results**
 
 ![Priority queue insertion — measured results](../results/plots/pq_offer.png)
-
-**Figure 15. Priority queue insertion — theoretical curve fit**
-
-![Priority queue insertion — theoretical curve fit](../results/plots/pq_offer_fit.png)
 
 At 100,000 games, our queue took 266,699.27 ns per offer compared with 144.75 ns for Java (1,843 times as long). Array shifts dominate the custom queue; a heap usually moves only a few elements for random input.
 
 ### Removal
 
-**Figure 16. Priority queue removal — measured results**
+**Theoretical complexity:** Sorted array O(1); Java heap O(log n) worst case.
+
+**Figure 8. Priority queue removal — measured results**
 
 ![Priority queue removal — measured results](../results/plots/pq_poll.png)
-
-**Figure 17. Priority queue removal — theoretical curve fit**
-
-![Priority queue removal — theoretical curve fit](../results/plots/pq_poll_fit.png)
 
 At 100,000 games, our queue took 4.07 ns per poll compared with 1,163.35 ns for Java. Removing the last occupied element is inexpensive; timings average the cost of draining the entire queue. Very small timings may be influenced by JVM optimization and timer/loop effects.
 
 ### Peek
 
-**Figure 18. Priority queue peek — measured results**
+**Theoretical complexity:** O(1) for both implementations.
+
+**Figure 9. Priority queue peek — measured results**
 
 ![Priority queue peek — measured results](../results/plots/pq_peek.png)
 
@@ -183,21 +147,17 @@ Both implementations have O(1) theoretical peek. At 100,000 games median timings
 
 ### Effect of insertion order
 
-**Figure 19. Custom priority queue input order — measured results**
+**Theoretical complexity:** Per insertion: ascending O(1) amortized; random O(n) expected; descending O(n) amortized.
+
+**Figure 10. Custom priority queue input order — measured results**
 
 ![Custom priority queue input order — measured results](../results/plots/pq_custom_order.png)
 
-**Figure 20. Custom priority queue input order — theoretical curve fit**
+**Theoretical complexity:** Per insertion: ascending O(log n) amortized; random expected O(1) under the random-input model; descending O(1) amortized.
 
-![Custom priority queue input order — theoretical curve fit](../results/plots/pq_custom_order_fit.png)
-
-**Figure 21. Java priority queue input order — measured results**
+**Figure 11. Java priority queue input order — measured results**
 
 ![Java priority queue input order — measured results](../results/plots/pq_java_order.png)
-
-**Figure 22. Java priority queue input order — theoretical curve fit**
-
-![Java priority queue input order — theoretical curve fit](../results/plots/pq_java_order_fit.png)
 
 At 5,000 games:
 
@@ -211,13 +171,11 @@ Ascending priority is best for the sorted array because it appends without shift
 
 ### Top-five recommendations: which queue is better for Archivist?
 
-**Figure 23. Top-five recommendation workload — measured results**
+**Theoretical complexity:** Complete workload: sorted array O(n²) worst case; Java heap O(n log n) upper bound (expected O(n) for repeated random insertions followed by five removals).
+
+**Figure 12. Top-five recommendation workload — measured results**
 
 ![Top-five recommendation workload — measured results](../results/plots/pq_top_five.png)
-
-**Figure 24. Top-five recommendation workload — theoretical curve fit**
-
-![Top-five recommendation workload — theoretical curve fit](../results/plots/pq_top_five_fit.png)
 
 | Games | Custom (ms) | Java (ms) |
 |---:|---:|---:|
@@ -231,42 +189,9 @@ Archivist inserts every qualifying game but removes only five, so Java’s heap 
 
 ## 5. Curve fitting
 
-All theoretical fit graphs are shown alongside their corresponding performance graphs in Sections 3 and 4 and are also reproduced below for easy reference. Peek is excluded for the measurement limitations explained above. The supplementary BST search graph reuses the existing fits, rather than adding new regression records.
+All theoretical fit graphs are shown below; Sections 3 and 4 contain only the measured performance graphs. Peek is excluded for the measurement limitations explained above. The supplementary BST insertion, search and removal graphs reuse the existing fits, rather than adding new regression records.
 
 We fit the median at each size to theoretical functions using least squares: constant, log n, n, n log n and n², selecting models appropriate to each measured workload. The fitted form is T(n) = a f(n) + b, with nonnegative growth and predictions over the measured range. R² measures how closely the curve follows the observations; values near 1 indicate a strong fit, not proof of complexity.
-
-| Experiment | Expected model | Original R² | Revised R² |
-|---|---|---:|---:|
-| LinkedList — insert (random) | n | 0.9858 | 0.9967 |
-| MyBST — insert (random) | log n | 0.4834 | 0.2626 |
-| TreeSet — insert (random) | log n | 0.0000 | 0.0000 |
-| LinkedList — search (random) | n | 0.9995 | 0.9785 |
-| MyBST — search (random) | log n | 0.5617 | 0.3963 |
-| TreeSet — search (random) | log n | 0.2695 | 0.3645 |
-| LinkedList — remove (random) | n | 0.9930 | 0.9602 |
-| MyBST — remove (random) | log n | 0.4717 | 0.4634 |
-| TreeSet — remove (random) | log n | 0.0000 | 0.0000 |
-| LinkedList — range search (random) | n log n | 0.9916 | 0.9948 |
-| MyBST — range search (random) | n | 0.9708 | 0.9619 |
-| TreeSet — range search (random) | n | 0.9244 | 0.9449 |
-| MyBST — input order insert (random) | log n | 0.0000 | 0.0354 |
-| MyBST — input order insert (sorted) | n | 0.9972 | 0.9060 |
-| TreeSet — input order insert (random) | log n | 0.0000 | 0.0000 |
-| TreeSet — input order insert (sorted) | log n | 0.0000 | 0.0000 |
-| MyBST — height (random) | log n | 0.9794 | 0.9481 |
-| MyBST — height (sorted) | n | 1.0000 | 1.0000 |
-| MyPriorityQueue — offer (random) | n | 0.9835 | 0.8957 |
-| PriorityQueue — offer (random) | constant | 0.0000 | 0.0000 |
-| MyPriorityQueue — poll (random) | constant | 0.0000 | 0.0000 |
-| PriorityQueue — poll (random) | log n | 0.0414 | 0.3404 |
-| MyPriorityQueue — top five (random) | n^2 | 0.9988 | 0.9372 |
-| PriorityQueue — top five (random) | n | 0.9271 | 0.8408 |
-| MyPriorityQueue — input order offer (ascending) | constant | 0.0000 | 0.0000 |
-| MyPriorityQueue — input order offer (descending) | n | 0.9944 | 0.9273 |
-| MyPriorityQueue — input order offer (random) | n | 0.9995 | 0.9479 |
-| PriorityQueue — input order offer (ascending) | log n | 0.0000 | 0.0000 |
-| PriorityQueue — input order offer (descending) | constant | 0.0000 | 0.0000 |
-| PriorityQueue — input order offer (random) | constant | 0.0000 | 0.0000 |
 
 The additional sizes improve coverage, not necessarily R². Sorted BST height remains exactly n − 1, and the random-height logarithmic fit remains strong. LinkedList search still fits linear growth well. Custom PQ top-five construction still fits quadratic growth reasonably well, but the wider range reveals deviations. Linear growth **per insertion** corresponds to quadratic total construction. Several tree timing fits remain weak; more points do not eliminate JVM or hardware effects.
 
@@ -275,53 +200,130 @@ We also fit all five candidate growth functions to each of the 30 non-peek serie
 
 ### Curve-fitting graphs
 
-The following graphs collect all theoretical fits in one place for direct comparison.
+Each graph is accompanied by its theoretical growth model and original and revised R² values for direct comparison.
 
 #### BST insertion — theoretical curve fit
 
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| LinkedList — insert (random) | n | 0.9858 | 0.9967 |
+| MyBST — insert (random) | log n | 0.4834 | 0.2626 |
+| TreeSet — insert (random) | log n | 0.0000 | 0.0000 |
+
 ![BST insertion — theoretical curve fit](../results/plots/bst_insert_fit.png)
+
+##### Supplementary BST insertion — MyBST vs TreeSet
+
+![Supplementary BST insertion curve fit](../results/plots/bst_insert_trees_fit.png)
+
+MyBST R² = 0.2626; TreeSet R² = 0.0000. The constrained logarithmic fit for TreeSet is flat because its fitted slope is zero. LinkedList is omitted solely to make the tree timings and fits easier to see.
 
 #### BST searching — theoretical curve fit
 
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| LinkedList — search (random) | n | 0.9995 | 0.9785 |
+| MyBST — search (random) | log n | 0.5617 | 0.3963 |
+| TreeSet — search (random) | log n | 0.2695 | 0.3645 |
+
 ![BST searching — theoretical curve fit](../results/plots/bst_search_fit.png)
 
-#### Supplementary logarithmic curve fit — MyBST vs TreeSet
+##### Supplementary BST searching — MyBST vs TreeSet
 
 ![Supplementary logarithmic curve fit — MyBST vs TreeSet](../results/plots/bst_search_trees_fit.png)
 
+The supplementary graph isolates the two tree implementations so their measured medians and logarithmic fits are visible without the much larger LinkedList timings. The R² values are 0.3963 for MyBST and 0.3645 for TreeSet; these are the same fits as in the three-way graph.
+
 #### BST removal — theoretical curve fit
+
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| LinkedList — remove (random) | n | 0.9930 | 0.9602 |
+| MyBST — remove (random) | log n | 0.4717 | 0.4634 |
+| TreeSet — remove (random) | log n | 0.0000 | 0.0000 |
 
 ![BST removal — theoretical curve fit](../results/plots/bst_remove_fit.png)
 
+##### Supplementary BST removal — MyBST vs TreeSet
+
+![Supplementary BST removal curve fit](../results/plots/bst_remove_trees_fit.png)
+
+MyBST R² = 0.4634; TreeSet R² = 0.0000. The constrained logarithmic fit for TreeSet is flat because its fitted slope is zero. LinkedList is omitted solely to make the tree timings and fits easier to see.
+
 #### BST rating range search — theoretical curve fit
+
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| LinkedList — range search (random) | n log n | 0.9916 | 0.9948 |
+| MyBST — range search (random) | n | 0.9708 | 0.9619 |
+| TreeSet — range search (random) | n | 0.9244 | 0.9449 |
 
 ![BST rating range search — theoretical curve fit](../results/plots/bst_range_search_fit.png)
 
 #### BST input-order sensitivity — theoretical curve fit
 
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| MyBST — input order insert (random) | log n | 0.0000 | 0.0354 |
+| MyBST — input order insert (sorted) | n | 0.9972 | 0.9060 |
+| TreeSet — input order insert (random) | log n | 0.0000 | 0.0000 |
+| TreeSet — input order insert (sorted) | log n | 0.0000 | 0.0000 |
+
 ![BST input-order sensitivity — theoretical curve fit](../results/plots/bst_input_order_fit.png)
 
 #### BST height — theoretical curve fit
+
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| MyBST — height (random) | log n | 0.9794 | 0.9481 |
+| MyBST — height (sorted) | n | 1.0000 | 1.0000 |
 
 ![BST height — theoretical curve fit](../results/plots/bst_height_fit.png)
 
 #### Priority queue insertion — theoretical curve fit
 
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| MyPriorityQueue — offer (random) | n | 0.9835 | 0.8957 |
+| PriorityQueue — offer (random) | constant | 0.0000 | 0.0000 |
+
 ![Priority queue insertion — theoretical curve fit](../results/plots/pq_offer_fit.png)
 
 #### Priority queue removal — theoretical curve fit
+
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| MyPriorityQueue — poll (random) | constant | 0.0000 | 0.0000 |
+| PriorityQueue — poll (random) | log n | 0.0414 | 0.3404 |
 
 ![Priority queue removal — theoretical curve fit](../results/plots/pq_poll_fit.png)
 
 #### Custom priority queue input order — theoretical curve fit
 
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| MyPriorityQueue — input order offer (ascending) | constant | 0.0000 | 0.0000 |
+| MyPriorityQueue — input order offer (descending) | n | 0.9944 | 0.9273 |
+| MyPriorityQueue — input order offer (random) | n | 0.9995 | 0.9479 |
+
 ![Custom priority queue input order — theoretical curve fit](../results/plots/pq_custom_order_fit.png)
 
 #### Java priority queue input order — theoretical curve fit
 
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| PriorityQueue — input order offer (ascending) | log n | 0.0000 | 0.0000 |
+| PriorityQueue — input order offer (descending) | constant | 0.0000 | 0.0000 |
+| PriorityQueue — input order offer (random) | constant | 0.0000 | 0.0000 |
+
 ![Java priority queue input order — theoretical curve fit](../results/plots/pq_java_order_fit.png)
 
 #### Top-five recommendation workload — theoretical curve fit
+
+| Experiment | Expected model | Original R² | Revised R² |
+|---|---|---:|---:|
+| MyPriorityQueue — top five (random) | n^2 | 0.9988 | 0.9372 |
+| PriorityQueue — top five (random) | n | 0.9271 | 0.8408 |
 
 ![Top-five recommendation workload — theoretical curve fit](../results/plots/pq_top_five_fit.png)
 
