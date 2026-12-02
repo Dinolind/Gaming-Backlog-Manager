@@ -1,27 +1,27 @@
 graph,implementation,operation,input_order,model,a,b,r_squared,points,unit
 bst_insert,LinkedList,insert,random,n,0.9586193131466231,-95.86193131466231,0.9966687032087499,20,Median ns per operation
-bst_insert,MyBST,insert,random,log n,13.384377720284267,104.26593966696156,0.2625617251342828,20,Median ns per operation
+bst_insert,MyBST,insert,random,log n,13.384377720284268,104.26593966696147,0.2625617251342829,20,Median ns per operation
 bst_insert,TreeSet,insert,random,log n,0.0,315.13124999999997,0.0,20,Median ns per operation
 bst_search,LinkedList,search,random,n,1.6319114363938525,-163.19114363938525,0.9784831869566001,20,Median ns per operation
-bst_search,MyBST,search,random,log n,13.255153559613568,28.89758795542845,0.3963005017208199,20,Median ns per operation
+bst_search,MyBST,search,random,log n,13.25515355961357,28.8975879554284,0.39630050172081965,20,Median ns per operation
 bst_search,TreeSet,search,random,log n,16.717397587607376,7.220412544081316,0.36450841487321417,20,Median ns per operation
-bst_remove,LinkedList,remove,random,n,1.157158568709157,-115.7158568709157,0.9601785152384262,20,Median ns per operation
-bst_remove,MyBST,remove,random,log n,26.860573099388187,-18.609662109767115,0.4634040057614951,20,Median ns per operation
+bst_remove,LinkedList,remove,random,n,1.1571585687091568,-115.71585687091567,0.9601785152384262,20,Median ns per operation
+bst_remove,MyBST,remove,random,log n,26.860573099388187,-18.60966210976706,0.4634040057614951,20,Median ns per operation
 bst_remove,TreeSet,remove,random,log n,0.0,269.2166666666667,0.0,20,Median ns per operation
-bst_range_search,LinkedList,range_search,random,n log n,1.164496742202759,-773.6748888656301,0.9948294372048067,20,Median ns per operation
+bst_range_search,LinkedList,range_search,random,n log n,1.1644967422027592,-773.6748888656304,0.9948294372048067,20,Median ns per operation
 bst_range_search,MyBST,range_search,random,n,1.876516808938882,-187.6516808938882,0.9618623446074431,20,Median ns per operation
 bst_range_search,TreeSet,range_search,random,n,1.9709541512728481,-197.0954151272848,0.9449346638720083,20,Median ns per operation
-bst_input_order,MyBST,input_order_insert,random,log n,5.3958806389526455,138.5729601996016,0.03536162412124655,20,Median ns per operation
+bst_input_order,MyBST,input_order_insert,random,log n,5.3958806389526455,138.57296019960165,0.03536162412124655,20,Median ns per operation
 bst_input_order,MyBST,input_order_insert,sorted,n,1.658485657833828,220.80293429376704,0.9060005848228182,20,Median ns per operation
 bst_input_order,TreeSet,input_order_insert,random,log n,0.0,172.11043040937392,0.0,20,Median ns per operation
 bst_input_order,TreeSet,input_order_insert,sorted,log n,0.0,143.02878062511965,0.0,20,Median ns per operation
-bst_height,MyBST,height,random,log n,2.7008027733735154,-6.141643617437494,0.948144534684017,20,Median tree height (edges)
-bst_height,MyBST,height,sorted,n,0.9999999999999996,-0.9999999999998994,1.0,20,Median tree height (edges)
+bst_height,MyBST,height,random,log n,2.700802773373515,-6.141643617437487,0.9481445346840169,20,Median tree height (edges)
+bst_height,MyBST,height,sorted,n,0.9999999999999996,-0.9999999999998757,1.0,20,Median tree height (edges)
 pq_offer,MyPriorityQueue,offer,random,n,2.0258327101330798,-202.58327101330798,0.895724996074571,20,Median ns per operation
 pq_offer,PriorityQueue,offer,random,constant,0.0,89.27235,0.0,20,Median ns per operation
 pq_poll,MyPriorityQueue,poll,random,constant,0.0,15.47971666666667,0.0,20,Median ns per operation
-pq_poll,PriorityQueue,poll,random,log n,40.72466212966136,-54.62375716392098,0.3404014035896017,20,Median ns per operation
-pq_top_five,MyPriorityQueue,top_five,random,n^2,1.6925306103005459e-06,-0.01692530610300546,0.9372149917512815,20,Median ms per complete workload
+pq_poll,PriorityQueue,poll,random,log n,40.72466212966136,-54.623757163920956,0.3404014035896017,20,Median ns per operation
+pq_top_five,MyPriorityQueue,top_five,random,n^2,1.692530610300546e-06,-0.01692530610300546,0.9372149917512814,20,Median ms per complete workload
 pq_top_five,PriorityQueue,top_five,random,n,0.00011745160838359349,-0.011745160838359348,0.8407884306012303,20,Median ms per complete workload
 pq_custom_order,MyPriorityQueue,input_order_offer,ascending,constant,0.0,39.178203865578865,0.0,20,Median ns per operation
 pq_custom_order,MyPriorityQueue,input_order_offer,descending,n,1.4516700657941266,-145.16700657941266,0.9273138450306235,20,Median ns per operation
